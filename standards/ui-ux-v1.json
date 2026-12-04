@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "artifact": "ui-ux",
+  "sections": [
+    "Metadata",
+    "UX Objectives",
+    "Users & Context",
+    "Information Architecture",
+    "Navigation & Flows",
+    "Screen Inventory",
+    "Component & Design System",
+    "States & Interactions",
+    "Accessibility & Responsiveness",
+    "Usability Acceptance"
+  ],
+  "metadata": [
+    "Title",
+    "Version",
+    "Status",
+    "Owner",
+    "Date"
+  ],
+  "document_status": [
+    "draft",
+    "in-review",
+    "approved",
+    "deprecated",
+    "TBD"
+  ],
+  "tables": {
+    "Screen Inventory": [
+      "Screen / existing ID",
+      "Purpose",
+      "User / role",
+      "Source / status"
+    ],
+    "Usability Acceptance": [
+      "Requirement / source",
+      "Flow or screen",
+      "Acceptance criterion",
+      "Verification / evidence status"
+    ]
+  }
+}

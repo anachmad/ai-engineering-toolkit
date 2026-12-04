@@ -9,6 +9,8 @@ from .data_model import visible_markdown
 
 
 def validate(text, contract, document, project_root=None):
+    """Shared Markdown fields and source checks for API and UI/UX contracts."""
+    ui = contract.get('artifact') == 'ui-ux'
     visible = visible_markdown(text)
     findings = [f for f in sections.validate(visible, contract) if f['location'] != 'review']
     findings.extend(sections.visible_content_findings(visible, contract))
@@ -100,6 +102,8 @@ def validate(text, contract, document, project_root=None):
     for key in contract['metadata']:
         if not fields.get(key):
             add('ERROR', 'Metadata', f'Metadata {key} needs a value or TBD')
+        elif ui and re.match(r'^Not applicable\b', normalize(fields[key]), re.I):
+            add('ERROR', 'Metadata', f'Metadata {key} requires a value or TBD; Not applicable is not allowed')
     status = fields.get('Status')
     if status and status not in contract['document_status']:
         add('ERROR', 'Metadata', f'Invalid document status: {status!r}')
@@ -111,32 +115,55 @@ def validate(text, contract, document, project_root=None):
             datetime.date.fromisoformat(date)
         except ValueError:
             add('ERROR', 'Metadata', 'Date must be a real YYYY-MM-DD date or TBD')
-    endpoint = blocks.get('Endpoint Catalog', [])
-    markers = [line.strip() for _, line in endpoint if line.strip() == contract['contract_reference_marker']]
-    if markers:
-        if len(markers) != 1 or len([line for _, line in endpoint if line.strip()]) != 1:
-            add('ERROR', 'Endpoint Catalog', 'Use only one contract reference marker or the required table')
-        for key in ('Contract source', 'Contract version'):
-            if normalize(fields.get(key, '')).lower().startswith('not applicable'):
-                add('ERROR', 'Endpoint Catalog', f'{key} cannot be Not applicable when referencing a contract')
+    source_label = 'Inventory reference' if ui else 'Contract source'
+    if ui:
+        inventory = blocks.get('Screen Inventory', [])
+        references = [(n, line.strip()) for n, line in inventory if not line.expandtabs(4).startswith('    ') and line.strip().startswith('Inventory reference:')]
+        source = ''
+        if references:
+            if len(references) != 1 or len([line for _, line in inventory if line.strip()]) != 1:
+                add('ERROR', 'Screen Inventory', 'Use only one inventory reference or the required table')
+            source = references[0][1][len('Inventory reference:'):].strip()
+            if not normalize(source):
+                add('ERROR', 'Screen Inventory', 'Inventory reference requires a source or TBD')
+            elif normalize(source).lower().startswith('not applicable'):
+                add('ERROR', 'Screen Inventory', 'Use Not applicable with a reason as the entire section')
+            if source == 'TBD':
+                add('WARN', 'Screen Inventory', 'Inventory source is not verified')
+        else:
+            table('Screen Inventory', contract['tables']['Screen Inventory'])
+        table('Usability Acceptance', contract['tables']['Usability Acceptance'])
     else:
-        table('Endpoint Catalog', contract['tables']['Endpoint Catalog'])
-    table('Testing & References', contract['tables']['Testing & References'])
-
-    source = fields.get('Contract source', '')
-    result = {'status': 'NOT_VERIFIED', 'source': source or None, 'scope': 'File existence only; validity, authority, runtime and approval are not verified'}
+        endpoint = blocks.get('Endpoint Catalog', [])
+        markers = [line.strip() for _, line in endpoint if line.strip() == contract['contract_reference_marker']]
+        if markers:
+            if len(markers) != 1 or len([line for _, line in endpoint if line.strip()]) != 1:
+                add('ERROR', 'Endpoint Catalog', 'Use only one contract reference marker or the required table')
+            for key in ('Contract source', 'Contract version'):
+                if normalize(fields.get(key, '')).lower().startswith('not applicable'):
+                    add('ERROR', 'Endpoint Catalog', f'{key} cannot be Not applicable when referencing a contract')
+        else:
+            table('Endpoint Catalog', contract['tables']['Endpoint Catalog'])
+        table('Testing & References', contract['tables']['Testing & References'])
+        source = fields.get('Contract source', '')
+    result = {'status': 'NOT_VERIFIED', 'source': source or None, 'scope': 'File existence only; content, authority, implementation and approval are not verified'}
     if source and source != 'TBD' and not normalize(source).lower().startswith('not applicable'):
         match = re.fullmatch(r'\[[^\]]+\]\(([^)]+)\)', source)
         target = match.group(1) if match else source
         complex_link = (source.startswith('[') and not match) or (match and (re.search(r'\s+["\']', target) or '(' in target))
         if target.startswith('<') and target.endswith('>'):
             target = target[1:-1]
+        # A label such as "Figma design v1" is not a chosen local path.
+        # Explicit relative/absolute paths and simple Markdown links remain checkable.
+        unselected_ui_source = bool(ui and not match and not target.startswith(('./', '../', '/')) and
+                                    (re.search(r'\s', target) or not re.search(r'\.[A-Za-z0-9]{1,12}$', target)))
+        explicit_ui_path = bool(ui and not match and target.startswith(('./', '../', '/')) and not target.startswith('//'))
         try:
             parsed = urlsplit(target)
         except ValueError:
             parsed = None
-        if complex_link or parsed is None or parsed.scheme or parsed.netloc or parsed.query or parsed.fragment or not project_root:
-            add('WARN', 'Contract source', 'External, complex or unselected contract source not verified')
+        if unselected_ui_source or complex_link or parsed is None or parsed.scheme or parsed.netloc or ((parsed.query or parsed.fragment) and not explicit_ui_path) or not project_root:
+            add('WARN', source_label, 'External, complex or unselected source not verified')
         else:
             try:
                 root = Path(project_root).resolve(strict=True)
@@ -149,12 +176,12 @@ def validate(text, contract, document, project_root=None):
                 if not candidate.is_relative_to(root):
                     raise ValueError('Contract source escapes project root')
                 if not candidate.is_file():
-                    add('ERROR', 'Contract source', 'Selected local contract file does not exist')
+                    add('ERROR', source_label, 'Selected local source file does not exist')
                     result['status'] = 'MISSING'
                 else:
                     result['status'] = 'CHECKED_FILE_EXISTS'
             except (OSError, RuntimeError, ValueError) as exc:
-                add('ERROR', 'Contract source', f'Cannot safely check contract source: {exc}')
+                add('ERROR', source_label, f'Cannot safely check source: {exc}')
                 result['status'] = 'INVALID_PATH'
-    add('WARN', 'review', 'Contract validity, runtime, security, semantic review and human approval are not verified')
+    add('WARN', 'review', ('Design, accessibility, usability, implementation, semantic review and human approval are not verified' if ui else 'Contract validity, runtime, security, semantic review and human approval are not verified'))
     return findings, result
