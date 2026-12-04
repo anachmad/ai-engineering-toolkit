@@ -128,7 +128,17 @@
       }
     },
     "ui-ux": {
-      "status": "proposed"
+      "status": "approved",
+      "approval_scope": "UI/UX structure, field rules and conditional applicability",
+      "versions": {
+        "1": {
+          "contract": "standards/ui-ux-v1.json",
+          "standard": "skills/software-engineering-playbook/references/ui-ux-standard.md",
+          "template": "skills/software-engineering-playbook/templates/ui-ux-template.md",
+          "example": "examples/ui-ux-example.md",
+          "validator": "ui-ux-fields"
+        }
+      }
     },
     "implementation-plan": {
       "status": "proposed"

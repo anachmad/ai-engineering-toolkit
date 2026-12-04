@@ -67,3 +67,7 @@ A separate data model is optional; project governance determines applicability. 
 ### Optional API specification
 
 Use the [API standard](api-standard.md) and its template when applicable. Validate with `python3 -m playbook validate-artifact --artifact api --standard-version 1 --profile standard --path <document> --project-root <project>`. A local contract source is resolved relative to the document and checked for existence within the project root only. `Contract reference: see Metadata` substitutes for the endpoint table; its source and version are declared in Metadata. URLs are never fetched, and syntax, implementation and approval remain unverified.
+
+## UI/UX validation
+
+For projects with a UI, use the [UI/UX standard](ui-ux-standard.md) and template. Run `python3 -m playbook validate-artifact --artifact ui-ux --standard-version 1 --profile <profile> --path <document> --project-root <project>`. A single `Inventory reference: <source>` may replace the inventory table. Local file existence can be checked relative to the document; external or complex references remain unverified. This does not validate accessibility, design, usability, implementation or approval.

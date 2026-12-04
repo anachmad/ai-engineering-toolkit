@@ -164,6 +164,8 @@ def validate_standards_location(base, manifest):
 
 def render_document(name, prompts):
     source = ROOT / 'templates/project' / name if name in ('README.md', 'AGENTS.md', 'CLAUDE.md') else ROOT / 'templates/project/document.md'
+    if name == 'docs/01-requirements/ui-ux.md':
+        source = ROOT / 'skills/software-engineering-playbook/templates/ui-ux-template.md'
     sections = '\n'.join(f'## {section}\n\nTBD.\n' for section in prompts['documents'].get(name, []))
     return source, sections
 
@@ -196,7 +198,7 @@ def init(args, policy, prompts):
         manifest['sad_mode'] = selected_mode
     planned = {'.engineering/project.yaml': json.dumps(manifest, indent=2) + '\n'}
     for name in paths:
-        source = ROOT / 'templates/project' / name if name in ('README.md', 'AGENTS.md', 'CLAUDE.md') else ROOT / 'templates/project/document.md'
+        source, sections = render_document(name, prompts)
         if name == 'docs/02-architecture/architecture.md':
             if not selected_mode:
                 if destination(base, name).is_file():
