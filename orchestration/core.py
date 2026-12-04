@@ -86,6 +86,35 @@ def policy(path=None):
         raise ValueError('Route refers to an unknown security stage')
     if set(security.get('stage_gates', {}).get('release', [])) != set(security['gates']):
         raise ValueError('Release must consider every security gate')
+    # Project policy may add controls but may not silently relax the approved baseline.
+    canonical = load(ROOT / 'standards/orchestration.yaml')
+    baseline = canonical['security']
+    for stage, required_gates in baseline['stage_gates'].items():
+        if not set(required_gates).issubset(security['stage_gates'].get(stage, [])):
+            raise ValueError(f'Custom policy omits canonical security gates for {stage}')
+    for intent, baseline_route in canonical['routes'].items():
+        baseline_stage = baseline_route.get('security_stage')
+        if intent in routes and baseline_stage is not None:
+            stage = routes[intent].get('security_stage')
+            if not set(baseline['stage_gates'][baseline_stage]).issubset(security['stage_gates'].get(stage, [])):
+                raise ValueError(f'Custom route omits canonical security gates for {intent}')
+    for name, baseline_skill in canonical['skills'].items():
+        required = baseline_skill.get('required_for')
+        if required:
+            custom_required = skills.get(name, {}).get('required_for', {})
+            if not set(required['intents']).issubset(custom_required.get('intents', [])) or not set(required['risks']).issubset(custom_required.get('risks', [])):
+                raise ValueError(f'Custom policy weakens canonical skill requirements for {name}')
+    for gate, baseline_gate in baseline['gates'].items():
+        if RANK[security['gates'][gate]['minimum_risk']] > RANK[baseline_gate['minimum_risk']]:
+            raise ValueError(f'Custom policy weakens the canonical risk threshold for {gate}')
+    for profile, minimum in baseline['profile_minimum_risk'].items():
+        if RANK[floors[profile]] < RANK[minimum]:
+            raise ValueError(f'Custom policy weakens the canonical risk floor for {profile}')
+    if RANK[security['default_risk']] < RANK[baseline['default_risk']]:
+        raise ValueError('Custom policy weakens the canonical default risk')
+    for factor, minimum in baseline['factor_levels'].items():
+        if factor not in security['factor_levels'] or RANK[security['factor_levels'][factor]] < RANK[minimum]:
+            raise ValueError(f'Custom policy weakens the canonical risk factor: {factor}')
     return p
 
 

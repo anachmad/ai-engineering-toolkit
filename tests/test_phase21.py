@@ -15,6 +15,44 @@ def invoke(*args):
 
 
 class Phase21Tests(unittest.TestCase):
+    def test_custom_policy_cannot_weaken_canonical_stage_gates_or_risk(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'policy.json'
+            canonical = json.loads((ROOT / 'standards/orchestration.yaml').read_text())
+            mutations = (
+                lambda p: p['security']['stage_gates'].__setitem__('implementation', []),
+                lambda p: p['security']['stage_gates'].pop('implementation'),
+                lambda p: p['security']['gates']['S2'].__setitem__('minimum_risk', 'critical'),
+                lambda p: p['security']['profile_minimum_risk'].__setitem__('business-critical', 'low'),
+                lambda p: p['security'].__setitem__('default_risk', 'low'),
+                lambda p: p['security']['factor_levels'].__setitem__('data_sensitivity', 'low'),
+                lambda p: p['security']['factor_levels'].pop('data_sensitivity'),
+                lambda p: p['routes']['implementation'].__setitem__('security_stage', None),
+                lambda p: p['routes']['implementation'].__setitem__('security_stage', 'requirements'),
+                lambda p: (p['security']['stage_gates'].__setitem__('custom', []), p['routes']['implementation'].__setitem__('security_stage', 'custom')),
+                lambda p: p['skills']['secure-engineering'].pop('required_for'),
+                lambda p: p['skills']['differential-review']['required_for']['risks'].remove('high'),
+            )
+            for mutate in mutations:
+                with self.subTest(mutation=mutate):
+                    config = copy.deepcopy(canonical)
+                    mutate(config)
+                    path.write_text(json.dumps(config))
+                    result = invoke('--config', path, 'risk', '--factors', '{}')
+                    self.assertEqual(result.returncode, 2, result.stdout)
+
+    def test_custom_policy_may_strengthen_security(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            config = json.loads((ROOT / 'standards/orchestration.yaml').read_text())
+            config['security']['stage_gates']['implementation'].append('S1')
+            config['security']['gates']['S3']['minimum_risk'] = 'low'
+            config['security']['profile_minimum_risk']['standard'] = 'high'
+            path = Path(tmp) / 'policy.json'
+            path.write_text(json.dumps(config))
+            result = invoke('--config', path, 'risk', '--factors', '{}', '--profile', 'standard')
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(json.loads(result.stdout)['level'], 'high')
+
     def test_new_local_toolkit_registration_does_not_change_engine_or_gates(self):
         with tempfile.TemporaryDirectory() as tmp:
             tmp = Path(tmp)
