@@ -71,3 +71,7 @@ Use the [API standard](api-standard.md) and its template when applicable. Valida
 ## UI/UX validation
 
 For projects with a UI, use the [UI/UX standard](ui-ux-standard.md) and template. Run `python3 -m playbook validate-artifact --artifact ui-ux --standard-version 1 --profile <profile> --path <document> --project-root <project>`. A single `Inventory reference: <source>` may replace the inventory table. Local file existence can be checked relative to the document; external or complex references remain unverified. This does not validate accessibility, design, usability, implementation or approval.
+
+## Supporting document structures
+
+The registry lists structure and common metadata contracts for `implementation-plan`, `test-plan`, `test-report`, `code-review`, `security-review`, `release-plan`, and `operations-runbook`. Run `python3 -m playbook validate-artifact --artifact <kind> --standard-version 1 --profile <profile> --path <document>`. Code review may instead use existing PR/MR fields; the Markdown command does not inspect PR/MR data. Approved detail tables are checked for the six document types; Code Review finding fields are guidance for PR/MR use, not a mandatory Markdown table. `WARN` and successful structural validation do not verify evidence, semantic quality or approval. Existing scaffold applicability is unchanged.

@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "artifact": "supporting-document",
+  "sections": [
+    "Change scope",
+    "Requirement references",
+    "Correctness",
+    "Maintainability",
+    "Security",
+    "Test coverage",
+    "Findings and severity",
+    "Resolution status",
+    "Reviewer decision"
+  ],
+  "metadata_section": null,
+  "metadata": [],
+  "document_status": [
+    "draft",
+    "in-review",
+    "approved",
+    "deprecated",
+    "TBD"
+  ],
+  "tables": {}
+}

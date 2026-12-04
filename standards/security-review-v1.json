@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "artifact": "supporting-document",
+  "sections": [
+    "Metadata",
+    "Scope & Assets",
+    "Threats & Trust Boundaries",
+    "Security Controls",
+    "Dependencies & Vulnerabilities",
+    "Findings & Severity",
+    "Remediation",
+    "Verification Evidence",
+    "Residual Risk & Approval"
+  ],
+  "metadata_section": "Metadata",
+  "metadata": [
+    "Title",
+    "Version",
+    "Status",
+    "Owner",
+    "Date"
+  ],
+  "document_status": [
+    "draft",
+    "in-review",
+    "approved",
+    "deprecated",
+    "TBD"
+  ],
+  "tables": {
+    "Security Controls": [
+      "Requirement / asset",
+      "Control",
+      "Verification method",
+      "Evidence / status"
+    ],
+    "Findings & Severity": [
+      "Finding / existing ID",
+      "Severity",
+      "Status",
+      "Evidence / owner"
+    ]
+  }
+}

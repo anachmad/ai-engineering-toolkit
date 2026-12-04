@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "artifact": "supporting-document",
+  "sections": [
+    "Metadata & Ownership",
+    "System Overview",
+    "Dependencies",
+    "Routine Operations",
+    "Monitoring & Alerts",
+    "Incident Troubleshooting",
+    "Backup & Recovery",
+    "Escalation",
+    "Maintenance & Verification"
+  ],
+  "metadata_section": "Metadata & Ownership",
+  "metadata": [
+    "Title",
+    "Version",
+    "Status",
+    "Owner",
+    "Date"
+  ],
+  "document_status": [
+    "draft",
+    "in-review",
+    "approved",
+    "deprecated",
+    "TBD"
+  ],
+  "tables": {
+    "Dependencies": [
+      "Dependency",
+      "Purpose",
+      "Owner / source",
+      "Recovery reference"
+    ],
+    "Monitoring & Alerts": [
+      "Signal / alert",
+      "Meaning",
+      "Action / reference",
+      "Owner"
+    ],
+    "Incident Troubleshooting": [
+      "Symptom",
+      "Safe diagnostic steps / reference",
+      "Escalation",
+      "Verification"
+    ]
+  }
+}
