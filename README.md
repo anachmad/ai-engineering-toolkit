@@ -10,7 +10,7 @@ AI coding agents can help teams move quickly, but speed alone does not ensure th
 
 This toolkit gives both agents one canonical set of engineering standards. It also recognizes that projects have different levels of risk: a small internal experiment should not need the same documentation as a business-critical service. The goal is to make the important work visible and reviewable without filling a repository with invented requirements or empty approvals.
 
-Baru menggunakan toolkit ini? Ikuti [panduan penggunaan langkah demi langkah](docs/panduan-penggunaan.md), dari pemasangan di proyek hingga validasi dan review dokumen.
+New to the toolkit? Follow the step-by-step usage guide in [English](docs/usage-guide.md) or [Bahasa Indonesia](docs/panduan-penggunaan.md), from project setup through document validation and review.
 
 ## What you can do today
 
