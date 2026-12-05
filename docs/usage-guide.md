@@ -2,7 +2,11 @@
 
 [Read this guide in Bahasa Indonesia](panduan-penggunaan.md).
 
-This guide helps you set up the Playbook in a project, prepare documentation, and check the results. Run the example commands from the **AI Engineering Toolkit** repository unless stated otherwise. Replace the example paths with your project path.
+This guide is for people setting up the Playbook in a project, preparing documentation, and checking the results. You can run the commands yourself or ask Codex or Claude Code to help.
+
+Boxes marked `sh` contain commands for your **terminal**. Boxes marked `text` contain example requests you can copy into an **agent conversation**. Run commands from the **AI Engineering Toolkit** repository unless a step says otherwise, and replace the example paths with your project path.
+
+The workflow is to set up a toolkit copy, generate drafts, fill in and review their contents, then run the audit and validation. The steps below explain each part.
 
 ## Before you start
 
@@ -19,7 +23,7 @@ Choose a profile with the project owner:
 | Profile | When to use it |
 | --- | --- |
 | `lean` | Small, lower-risk projects. |
-| `standard` | Most projects; choose the `concise` or `full` SAD mode. |
+| `standard` | Most projects; choose the `concise` or `full` architecture document (SAD) mode. |
 | `business-critical` | Systems with high business, security, operational, or legal impact. |
 
 Selecting a profile does not approve a release. See the [documentation standard](../standards/documentation-standard.md) and [quality gates](../standards/quality-gates.yaml) for the full expectations.
@@ -53,7 +57,7 @@ python3 /tmp/playbook-example/.engineering/toolkit/playbook init \
 
 Replace `concise` with `full` if the project owner chooses it. Lean uses the concise SAD and Business Critical uses the full SAD. Add `--ui` when initializing a project with a user interface. Without that option, UI applicability is recorded as `unknown`; do not interpret it as `no`.
 
-Drafts are created under `docs/`; the project manifest is `.engineering/project.yaml`. For example, Standard generates a BRD, PRD, SRS, Implementation Plan, Security Review, and Operations Runbook. Other documents apply only to particular profiles or project needs. Initial `TBD` content is a **draft**, not an established business requirement, test result, or approval.
+Drafts are created under `docs/`; the project manifest is `.engineering/project.yaml`. The manifest records project choices such as the profile and standards location. For example, Standard generates a BRD (business requirements), PRD (product requirements), SRS (system requirements), Implementation Plan, Security Review, and Operations Runbook. Other documents apply only to particular profiles or project needs. `TBD` means information is **to be determined**; that initial content is a draft, not an established business requirement, test result, or approval.
 
 `init` creates missing files and preserves existing ones. If an existing manifest conflicts with the requested profile, UI selection, or SAD mode, review the conflict before proceeding; do not force a replacement. For a project without a shared copy, you can run `python3 -m playbook init ...` directly from the toolkit repository, but the manifest will point to the standards in that checkout.
 
@@ -70,7 +74,7 @@ The command displays the manifest hash and proposed changes without applying the
 
 ### If the Standard SAD mode has not been selected
 
-Use `set-sad-mode` to preview the choice. After approval, apply it with `--apply --expected-sha256` and the hash from the preview. Run `init` again to create a missing architecture draft. This does not change an existing architecture document. Full examples are in the [README](../README.md#select-the-sad-mode-for-an-existing-standard-project).
+Use `set-sad-mode` to preview the choice. After approval, apply it with `--apply --expected-sha256` and the hash from the preview. Run `init` again to create a missing architecture draft, using the profile and UI options that match the current manifest. This does not change an existing architecture document. Full examples are in the [README](../README.md#select-the-sad-mode-for-an-existing-standard-project).
 
 ## 3. Store sources and fill in the documents
 
@@ -87,7 +91,7 @@ Preserve existing IDs, cite the source for each proposal, mark uncertain
 information, and do not overwrite sources or invent business requirements.
 ```
 
-The agent needs access to the documents and toolkit. Review substantive changes to approved documents through the project's approval process. An agent's proposed mapping is not owner approval.
+When using this example request, make sure the agent can access the documents and toolkit. Review its proposals with the project owner, especially uncertain sources and relationships. An agent's proposed mapping is not owner approval; follow the project's approval process for substantive changes to approved documents.
 
 ## 4. Audit project completeness
 
@@ -141,7 +145,7 @@ profile. Show missing files, documents needing review, and the validation
 results you actually ran. Do not change existing files.
 ```
 
-You can also ask an agent to initialize missing drafts or propose documentation changes. The agent should follow the same project standards, preserve existing sources, and state what remains unverified. A skill link or an `enabled` setting alone does not prove that an external skill is installed or has run successfully.
+You can also ask an agent to initialize missing drafts or propose documentation changes. When reviewing the result, check whether it used the project standards, preserved existing sources, and stated what remains unverified. A skill link or an `enabled` setting alone does not prove that an external skill is installed or has run successfully.
 
 ## 7. Human review and decisions
 

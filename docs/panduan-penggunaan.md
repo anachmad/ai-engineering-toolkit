@@ -1,6 +1,10 @@
 # Panduan penggunaan AI Engineering Toolkit
 
-Panduan ini membantu Anda memasang Playbook pada proyek, menyiapkan dokumen, dan memeriksa hasilnya. Contoh perintah dijalankan dari direktori repository **AI Engineering Toolkit**, kecuali jika disebutkan lain. Ganti path contoh dengan path proyek Anda.
+Panduan ini ditujukan untuk Anda yang ingin memasang Playbook pada proyek, menyiapkan dokumen, dan memeriksa hasilnya. Anda dapat menjalankan perintah sendiri atau meminta bantuan Codex maupun Claude Code.
+
+Teks dalam kotak bertanda `sh` adalah perintah untuk **terminal**. Teks dalam kotak bertanda `text` adalah contoh permintaan yang dapat Anda salin ke **percakapan dengan agent**. Jalankan perintah dari direktori repository **AI Engineering Toolkit**, kecuali jika langkahnya menyebutkan lokasi lain. Ganti path contoh dengan path proyek Anda.
+
+Secara ringkas, Anda akan memasang salinan toolkit, membuat draft, mengisi dan meninjau isinya, lalu menjalankan audit dan validasi. Langkah-langkahnya dijelaskan di bawah.
 
 ## Sebelum mulai
 
@@ -17,7 +21,7 @@ Pilih profil bersama pemilik proyek:
 | Profil | Kapan digunakan |
 | --- | --- |
 | `lean` | Proyek kecil dengan risiko rendah. |
-| `standard` | Sebagian besar proyek; pilih mode SAD `concise` atau `full`. |
+| `standard` | Sebagian besar proyek; pilih mode dokumen arsitektur (SAD) `concise` atau `full`. |
 | `business-critical` | Sistem dengan dampak bisnis, keamanan, operasional, atau hukum yang tinggi. |
 
 Pilihan profil bukan persetujuan release. Lihat [standar dokumentasi](../standards/documentation-standard.md) dan [quality gates](../standards/quality-gates.yaml) untuk penjelasan lengkap.
@@ -51,7 +55,7 @@ python3 /tmp/playbook-contoh/.engineering/toolkit/playbook init \
 
 Ganti `concise` dengan `full` jika itu pilihan pemilik proyek. Lean memakai SAD ringkas dan Business Critical memakai SAD lengkap. Untuk proyek yang memiliki antarmuka pengguna, tambahkan `--ui` saat inisialisasi. Tanpa pilihan tersebut, status UI dicatat sebagai `unknown`; jangan menganggapnya `no`.
 
-Dokumen awal berada di `docs/`; manifest proyek berada di `.engineering/project.yaml`. Contohnya, Standard menghasilkan BRD, PRD, SRS, Implementation Plan, Security Review, dan Operations Runbook. Beberapa dokumen lain berlaku hanya untuk profil atau kebutuhan tertentu. Isi awal bertanda `TBD` adalah **draft**, bukan kebutuhan bisnis, hasil tes, atau persetujuan yang sudah terjadi.
+Dokumen awal berada di `docs/`; manifest proyek berada di `.engineering/project.yaml`. Manifest adalah file yang mencatat pilihan proyek, seperti profil dan lokasi standar. Contohnya, Standard menghasilkan BRD (kebutuhan bisnis), PRD (kebutuhan produk), SRS (kebutuhan sistem), Implementation Plan, Security Review, dan Operations Runbook. Beberapa dokumen lain berlaku hanya untuk profil atau kebutuhan tertentu. `TBD` berarti informasi **belum ditentukan**; isi awal tersebut adalah draft, bukan kebutuhan bisnis, hasil tes, atau persetujuan yang sudah terjadi.
 
 `init` hanya membuat file yang belum ada dan mempertahankan file existing. Manifest existing yang bertentangan dengan profil, pilihan UI, atau mode SAD yang diminta perlu ditinjau terlebih dahulu; jangan memaksakan penggantian. Untuk proyek tanpa salinan bersama, Anda dapat menjalankan `python3 -m playbook init ...` langsung dari repository toolkit, tetapi manifest akan menunjuk ke lokasi standar checkout tersebut.
 
@@ -68,7 +72,7 @@ Perintah menampilkan hash manifest dan perubahan yang diusulkan tanpa menerapkan
 
 ### Jika mode SAD Standard belum dipilih
 
-Gunakan `set-sad-mode` untuk preview, lalu `--apply --expected-sha256` dengan hash hasil preview setelah disetujui. Jalankan `init` lagi untuk membuat draft arsitektur yang belum ada. Pilihan ini tidak mengubah file arsitektur existing. Contoh lengkap tersedia di [README](../README.md#select-the-sad-mode-for-an-existing-standard-project).
+Gunakan `set-sad-mode` untuk preview, lalu `--apply --expected-sha256` dengan hash hasil preview setelah disetujui. Jalankan `init` lagi untuk membuat draft arsitektur yang belum ada, dengan profil dan pilihan UI yang sesuai dengan manifest saat ini. Pilihan ini tidak mengubah file arsitektur existing. Contoh lengkap tersedia di [README](../README.md#select-the-sad-mode-for-an-existing-standard-project).
 
 ## 3. Simpan sumber dan isi dokumen
 
@@ -85,7 +89,7 @@ existing, beri sumber untuk setiap usulan, tandai informasi yang belum pasti,
 dan jangan menimpa sumber atau mengarang kebutuhan bisnis.
 ```
 
-Agent perlu mengakses dokumen dan toolkit. Review setiap perubahan substantif pada dokumen yang sudah disetujui melalui proses persetujuan proyek. Pemetaan yang diusulkan agent bukan persetujuan pemilik.
+Saat menggunakan contoh permintaan tersebut, pastikan agent dapat mengakses dokumen dan toolkit. Tinjau usulannya bersama pemilik proyek, terutama sumber dan hubungan yang belum pasti. Pemetaan yang diusulkan agent bukan persetujuan pemilik; ikuti proses persetujuan proyek untuk perubahan substantif pada dokumen yang sudah disetujui.
 
 ## 4. Audit kelengkapan proyek
 
@@ -139,7 +143,7 @@ Standard. Tunjukkan file yang hilang, dokumen yang perlu review, dan hasil
 validasi yang benar-benar dijalankan. Jangan mengubah file existing.
 ```
 
-Anda juga dapat meminta agent menginisialisasi draft yang hilang atau mengusulkan perubahan dokumentasi. Agent harus mengikuti standar proyek yang sama, menjaga sumber existing, dan menyatakan bagian yang belum diverifikasi. Tautan skill atau konfigurasi `enabled` saja tidak membuktikan bahwa skill eksternal terpasang atau berhasil dijalankan.
+Anda juga dapat meminta agent membuat draft yang hilang atau mengusulkan perubahan dokumentasi. Saat meninjau hasilnya, periksa apakah agent menggunakan standar proyek, mempertahankan sumber existing, dan menyebutkan bagian yang belum diverifikasi. Tautan skill atau konfigurasi `enabled` saja tidak membuktikan bahwa skill eksternal terpasang atau berhasil dijalankan.
 
 ## 7. Review dan keputusan manusia
 
