@@ -164,8 +164,14 @@ def validate_standards_location(base, manifest):
 
 def render_document(name, prompts):
     source = ROOT / 'templates/project' / name if name in ('README.md', 'AGENTS.md', 'CLAUDE.md') else ROOT / 'templates/project/document.md'
-    if name == 'docs/01-requirements/ui-ux.md':
-        source = ROOT / 'skills/software-engineering-playbook/templates/ui-ux-template.md'
+    canonical = {
+        'docs/01-requirements/ui-ux.md': 'ui-ux-template.md',
+        'docs/03-delivery/plan.md': 'implementation-plan-template.md',
+        'docs/04-quality/security-review.md': 'security-review-template.md',
+        'docs/05-operations/runbook.md': 'operations-runbook-template.md',
+    }
+    if name in canonical:
+        source = ROOT / 'skills/software-engineering-playbook/templates' / canonical[name]
     sections = '\n'.join(f'## {section}\n\nTBD.\n' for section in prompts['documents'].get(name, []))
     return source, sections
 

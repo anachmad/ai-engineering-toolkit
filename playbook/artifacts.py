@@ -134,12 +134,14 @@ def validate_artifact(path, kind, version, profile, id_formats_path=None, brd_so
     else:
         findings = validate(text, contract, id_formats) if item.get('supports_project_id_formats') else validate(text, contract)
     outcome = 'FAIL' if any(x['level'] == 'ERROR' for x in findings) else 'WARN' if findings else 'PASS'
+    structure_not_run = kind == 'sad' and item['validator'] == 'sad-profile' and not sad_mode
     return {
         'artifact': kind, 'standard_version': version, 'profile': profile,
         'id_format_source': str(id_formats_path) if id_formats_path else 'standard default',
         'project_id_formats': id_formats or {},
         'approval_scope': item.get('approval_scope', entry.get('approval_scope', 'BRD structure')),
-        'validation_scope': 'Approved structure, common metadata and declared table fields' if item['validator'] == 'supporting-fields' else ('UI/UX structure, fields and selected local inventory existence' if kind == 'ui-ux' else ('API structure, fields and selected local contract existence' if kind == 'api' else ('Data model structure and local references' if kind == 'data-model' else ('ADR structure and local fields' if kind == 'adr' else ('SAD structure and local fields' if kind == 'sad' else ('SRS structure and local requirement fields' if kind == 'srs' else ('BRD-local checks' if kind == 'brd' else ('PRD structure and local requirement fields' if item['validator'] == 'prd-fields' else 'section structure only')))))))),
+        'validation_scope': 'SAD mode selection; structure not checked' if structure_not_run else ('Approved structure, common metadata and declared table fields' if item['validator'] == 'supporting-fields' else ('UI/UX structure, fields and selected local inventory existence' if kind == 'ui-ux' else ('API structure, fields and selected local contract existence' if kind == 'api' else ('Data model structure and local references' if kind == 'data-model' else ('ADR structure and local fields' if kind == 'adr' else ('SAD structure and local fields' if kind == 'sad' else ('SRS structure and local requirement fields' if kind == 'srs' else ('BRD-local checks' if kind == 'brd' else ('PRD structure and local requirement fields' if item['validator'] == 'prd-fields' else 'section structure only'))))))))),
+        'structure_validation': 'NOT_RUN' if structure_not_run else 'CHECKED',
         'sad_applicability': sad_applicability, 'sad_mode': sad_mode, 'reference_checks': reference_checks,
         'api_contract_source_check': api_source_check,
         'ui_inventory_source_check': ui_source_check,

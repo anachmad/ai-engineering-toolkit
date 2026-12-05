@@ -11,7 +11,28 @@ BARE_URL = re.compile(r'https?://[^\s<>]+', re.I)
 def mask_code(text):
     """Hide fenced and inline code while retaining line positions and link targets."""
     lines, fence = [], None
+    indented_code, previous_blank, list_indent = False, True, None
     for line in text.splitlines(keepends=True):
+        if fence is None:
+            if not line.strip():
+                previous_blank = True
+                lines.append(line)
+                continue
+            is_indented = line.expandtabs(4).startswith('    ')
+            indent = len(line.expandtabs(4)) - len(line.expandtabs(4).lstrip(' '))
+            code_indent = 4 if list_indent is None else list_indent + 4
+            if is_indented and indent >= code_indent and (indented_code or previous_blank):
+                indented_code = True
+                previous_blank = False
+                lines.append(re.sub(r'[^\r\n]', ' ', line))
+                continue
+            indented_code = False
+            list_marker = re.match(r'^[ \t]*(?:[-+*]|\d+[.)])[ \t]+', line)
+            if list_marker:
+                list_indent = len(list_marker.group().expandtabs(4))
+            elif not is_indented:
+                list_indent = None
+            previous_blank = False
         marker = re.match(r'^ {0,3}(`{3,}|~{3,})([^\r\n]*)', line)
         if marker:
             token, suffix = marker.groups()
@@ -86,6 +107,7 @@ def mask_code(text):
 
 
 def check(text, document, project_root, id_sources=None, id_formats=None, toolkit_root=None):
+    from .data_model import visible_markdown
     root = Path(project_root).resolve(strict=True)
     doc = Path(document).resolve(strict=True)
     if not root.is_dir() or not doc.is_relative_to(root):
@@ -111,7 +133,7 @@ def check(text, document, project_root, id_sources=None, id_formats=None, toolki
             rules = (id_formats or {}).get(kind)
             expression = '|'.join(re.escape(rule['prefix']) + r'[0-9]{' + str(rule['digits']) + '}' for rule in rules) if rules else kind + r'-[0-9]{3,}'
             patterns[kind] = re.compile(r'(?<![A-Za-z0-9-])(?:' + expression + r')(?![A-Za-z0-9-])')
-    for number, line in enumerate(mask_code(text).splitlines(), 1):
+    for number, line in enumerate(mask_code(visible_markdown(text)).splitlines(), 1):
         visible = line
         links = list(LINK.finditer(visible))
         # Link targets and bare URLs are not requirement references; labels may be.

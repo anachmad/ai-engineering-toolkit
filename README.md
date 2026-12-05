@@ -10,6 +10,8 @@ AI coding agents can help teams move quickly, but speed alone does not ensure th
 
 This toolkit gives both agents one canonical set of engineering standards. It also recognizes that projects have different levels of risk: a small internal experiment should not need the same documentation as a business-critical service. The goal is to make the important work visible and reviewable without filling a repository with invented requirements or empty approvals.
 
+Baru menggunakan toolkit ini? Ikuti [panduan penggunaan langkah demi langkah](docs/panduan-penggunaan.md), dari pemasangan di proyek hingga validasi dan review dokumen.
+
 ## What you can do today
 
 - **Initialize** a project with a manifest, agent instructions, and draft documentation appropriate to its risk profile.
@@ -26,6 +28,8 @@ The BRD and PRD have shared standards, templates, and validators. A PRD can also
 The SRS has an approved 16-section structure, [template](skills/software-engineering-playbook/templates/srs-template.md), and validator for local requirement fields. The [approved field rules](docs/proposals/srs-requirement-fields.md) preserve existing project ID and priority conventions when configured. SRS validation can check referenced IDs in one selected PRD; human review remains necessary.
 
 SAD v2 supports a concise eight-section document for Lean, a full 18-section document for Business Critical, and an owner-selected option for Standard. For Standard, record `"sad_mode": "concise"` or `"sad_mode": "full"` in `.engineering/project.yaml`. When validating, provide `--project-root` so the tool can read that choice and check supported local references. An unselected Standard mode requires review. A matching file or ID does not prove that its meaning, evidence, or approval is valid. See the [validation guide](skills/software-engineering-playbook/references/documentation-validation.md) for commands and limitations. The approved [ADR standard](skills/software-engineering-playbook/references/adr-standard.md) and [template](skills/software-engineering-playbook/templates/adr-template.md) support individual architecture decisions; its validator checks structure and local metadata. An optional [Data Model Specification](skills/software-engineering-playbook/references/data-model-standard.md) has a template and local structure/reference validator; it does not inspect a database. Existing documents are not automatically migrated.
+
+The registry also covers API specifications, UI/UX, implementation plans, test plans and reports, code reviews, security reviews, release plans, and operations runbooks. Applicability depends on the project and profile; Code Review can use existing PR/MR fields. See the [artifact registry](standards/artifacts-v1.json) for each standard, template, and version.
 
 ## Choose a profile
 
@@ -88,6 +92,8 @@ Add `--ui` if the project has a user interface; this includes a UI/UX document. 
 
 The generated project includes a `.engineering/project.yaml` manifest, `AGENTS.md`, `CLAUDE.md`, and documents under `docs/`. The `docs/08-reference/` directory provides a home for supporting source material; keep authoritative requirements and architecture documents linked and clearly identified. Open the drafts with your team and replace the `TBD` prompts with information you have actually agreed upon. A manifest records the standards location; a shared-project setup uses a project-relative path, while a standalone toolkit uses an absolute path. Review it if the toolkit moves or the project is used on another machine.
 
+Newly created implementation plans and operations runbooks use their canonical templates. Standard and Business Critical projects also receive the canonical Security Review template; Lean does not require it by default. Existing files are preserved. Test plans and reports can be created separately when needed; the existing `verification.md` is not automatically split.
+
 ### Select the SAD mode for an existing Standard project
 
 Preview the project owner’s choice, then apply it using the manifest hash shown by the preview:
@@ -124,6 +130,20 @@ python3 -m playbook audit --path /path/to/existing-project --profile standard
 ```
 
 The command reports which expected files are present or missing and flags items that need human review. It does not modify the project. An audit exits with status `1` when required files are missing and `2` for an invalid manifest or another error. Inspect document content and evidence separately; file presence alone is not compliance.
+
+### Validate a document
+
+After filling in a draft, check its structure and applicable fields. For example:
+
+```sh
+python3 -m playbook validate-artifact \
+  --artifact implementation-plan \
+  --standard-version 1 \
+  --profile standard \
+  --path /tmp/my-standard-project/docs/03-delivery/plan.md
+```
+
+The JSON result is `FAIL` for detected errors and `WARN` for unresolved items such as `TBD` or unverified review. Exit code `0` can include `WARN`; it does not mean that the document is approved. Use the [validation guide](skills/software-engineering-playbook/references/documentation-validation.md) for supported artifacts, selected-source ID checks, and limitations. If Standard SAD mode is not selected, its structural check is reported as `NOT_RUN` and requires review.
 
 ### 3. Use the playbook with an agent
 
@@ -183,14 +203,9 @@ The tests cover scaffolding, preservation of existing documents, profile and man
 | [`standards/`](standards/) | Canonical profiles, documentation rules, quality gates, and document prompts. |
 | [`skills/software-engineering-playbook/`](skills/software-engineering-playbook/) | Shared agent workflow for initialization, audit, and refresh. |
 | [`adapters/`](adapters/) | Lightweight Claude Code and Codex entry points. |
-| [`templates/project/`](templates/project/) | Templates used to generate project documentation. |
+| [`skills/software-engineering-playbook/templates/`](skills/software-engineering-playbook/templates/) | Canonical document templates used by the playbook and supported scaffolds. |
+| [`templates/project/`](templates/project/) | Base project instructions and generic scaffold templates. |
 | [`playbook/`](playbook/) | Python scaffolder and audit command. |
 | [`tests/`](tests/) | Automated validation tests. |
 
 Policy and manifest files use JSON-formatted YAML, so the scaffolder can validate them with Python's standard library. For design details and planned phases, see the [architecture notes](docs/architecture.md) and [architecture and integration specification](specifications/AI_Engineering_Toolkit_Architecture_Integration_Spec_v1.md).
-
-An optional [API Specification standard](skills/software-engineering-playbook/references/api-standard.md) provides a template and validator while preserving existing authoritative API contracts. Local file checks only establish existence; API behavior, security and approval require separate evidence.
-
-For projects with a UI, the [UI/UX standard](skills/software-engineering-playbook/references/ui-ux-standard.md) and template are used by both `init --ui` and `set-ui --ui yes`. Existing documents are preserved. Validation checks structure and selected local source existence; usability, accessibility and approval require separate evidence.
-
-The registry also provides approved structures and templates for implementation plans, test plans and reports, code reviews, security reviews, release plans, and operations runbooks. Their approved detailed table rules do not add required files to project profiles. Code reviews can use PR/MR fields. See the [validation guide](skills/software-engineering-playbook/references/documentation-validation.md).
