@@ -9,6 +9,8 @@ ID = re.compile(r'^(BO|BR|KPI)-\d{3,}$')
 
 def validate(text, contract, id_formats=None):
     from .id_formats import matches
+    from .data_model import visible_markdown
+    text = visible_markdown(text)
     findings = []
 
     def add(level, location, message):

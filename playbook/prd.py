@@ -6,6 +6,8 @@ from .id_formats import matches as matches_id
 
 
 def validate(text, contract, id_formats=None, business_ids=None):
+    from .data_model import visible_markdown
+    text = visible_markdown(text)
     findings = sections.validate(text, contract)
     findings = [f for f in findings if f['location'] != 'review']
 

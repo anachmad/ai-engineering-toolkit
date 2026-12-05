@@ -5,6 +5,8 @@ from .id_formats import matches
 
 
 def validate(text, contract, id_formats=None, priorities=None, product_ids=None):
+    from .data_model import visible_markdown
+    text = visible_markdown(text)
     findings = [f for f in sections.validate(text, contract) if f['location'] != 'review']
     def add(level, location, message):
         findings.append({'level': level, 'location': location, 'message': message})

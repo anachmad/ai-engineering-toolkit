@@ -5,16 +5,18 @@ from .id_formats import matches
 
 
 def business_ids(text, contract, formats):
+    from .data_model import visible_markdown
+    text = visible_markdown(text)
     lines = text.splitlines()
     section, fence = False, None
     rows = []
     for number, line in enumerate(lines, 1):
-        marker = re.match(r'^\s{0,3}(`{3,}|~{3,})', line)
+        marker = re.match(r'^\s{0,3}(`{3,}|~{3,})(.*)$', line)
         if marker:
             token = marker.group(1)
             if fence is None:
                 fence = (token[0], len(token))
-            elif token[0] == fence[0] and len(token) >= fence[1]:
+            elif token[0] == fence[0] and len(token) >= fence[1] and not marker.group(2).strip():
                 fence = None
             continue
         if fence:
@@ -25,6 +27,8 @@ def business_ids(text, contract, formats):
             rows.append((number, line))
 
     def cells(line):
+        if line.expandtabs(4).startswith('    '):
+            return None
         value = line.strip()
         if not value.startswith('|') or not value.endswith('|'):
             return None
@@ -64,16 +68,18 @@ def business_ids(text, contract, formats):
 
 def product_ids(text, contract, formats):
     """Read identifiers only from the canonical PRD requirement table."""
+    from .data_model import visible_markdown
+    text = visible_markdown(text)
     expected = contract['requirement_table']['columns']
     lines = text.splitlines()
     block, section, fence = [], False, None
     for number, line in enumerate(lines, 1):
-        marker = re.match(r'^\s{0,3}(`{3,}|~{3,})', line)
+        marker = re.match(r'^\s{0,3}(`{3,}|~{3,})(.*)$', line)
         if marker:
             token = marker.group(1)
             if fence is None:
                 fence = (token[0], len(token))
-            elif token[0] == fence[0] and len(token) >= fence[1]:
+            elif token[0] == fence[0] and len(token) >= fence[1] and not marker.group(2).strip():
                 fence = None
             continue
         if fence:
@@ -83,6 +89,8 @@ def product_ids(text, contract, formats):
         elif section:
             block.append((number, line))
     def cells(line):
+        if line.expandtabs(4).startswith('    '):
+            return None
         value = line.strip()
         if not value.startswith('|') or not value.endswith('|'):
             return None

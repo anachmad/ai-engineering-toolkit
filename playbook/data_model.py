@@ -6,43 +6,30 @@ from .sad_references import mask_code
 
 def visible_markdown(text):
     """Hide HTML comments outside code while preserving line positions."""
-    result, comment, fence = [], False, None
-    for line in text.splitlines(keepends=True):
-        marker = re.match(r'^ {0,3}(`{3,}|~{3,})([^\r\n]*)', line) if not comment else None
-        if marker:
-            token, suffix = marker.groups()
-            if fence is None and (token[0] != '`' or '`' not in suffix):
-                fence = (token[0], len(token))
-            elif fence and token[0] == fence[0] and len(token) >= fence[1] and not suffix.strip():
-                fence = None
-            result.append(line.replace('<!--', 'xxxx'))
+    result = text
+    pos = 0
+    while True:
+        start = result.find('<!--', pos)
+        if start < 0:
+            return result
+        slash = start - 1
+        while slash >= 0 and result[slash] == '\\':
+            slash -= 1
+        if (start - slash - 1) % 2:
+            result = result[:start] + 'xxxx' + result[start + 4:]
+            pos = start + 4
             continue
-        if fence is not None:
-            result.append(line.replace('<!--', 'xxxx'))
+        # Recompute after removing each comment: code fences inside comments
+        # must not change the interpretation of later Markdown.
+        masked = mask_code(result)
+        if masked[start:start + 4] != '<!--':
+            result = result[:start] + 'xxxx' + result[start + 4:]
+            pos = start + 4
             continue
-        code_mask = mask_code(line)
-        out = list(line)
-        pos = 0
-        while pos < len(line):
-            if comment:
-                close = line.find('-->', pos)
-                end = len(line) if close < 0 else close + 3
-                for i in range(pos, end):
-                    if line[i] not in '\r\n':
-                        out[i] = ' '
-                pos = end
-                if close >= 0:
-                    comment = False
-            elif line.startswith('<!--', pos):
-                if code_mask[pos:pos + 4] != '<!--':
-                    out[pos:pos + 4] = 'xxxx'
-                    pos += 4
-                else:
-                    comment = True
-            else:
-                pos += 1
-        result.append(''.join(out))
-    return ''.join(result)
+        close = result.find('-->', start + 4)
+        end = len(result) if close < 0 else close + 3
+        result = result[:start] + re.sub(r'[^\r\n]', ' ', result[start:end]) + result[end:]
+        pos = end
 
 
 def validate(text, contract):
