@@ -48,3 +48,7 @@ When a separate API specification is applicable, follow `skills/software-enginee
 ## UI/UX documentation
 
 When a project has a UI, use `skills/software-engineering-playbook/references/ui-ux-standard.md` and `skills/software-engineering-playbook/templates/ui-ux-template.md`. Preserve existing documents and identifiers. Validate using `python3 <toolkit-root>/playbook validate-artifact --artifact ui-ux --standard-version 1 --profile <profile> --path <document.md> --project-root <project-root>`; report unverified design, accessibility, test evidence and approval separately.
+
+## Supporting engineering documents
+
+For implementation plans, test plans and reports, security reviews, release plans, runbooks, and code reviews, consult `standards/artifacts-v1.json` for the shared structure and template. Follow project applicability and preserve existing files and identifiers. Code reviews may use PR/MR fields; a separate file is optional. Validate Markdown with the registry-backed command in `skills/software-engineering-playbook/references/documentation-validation.md`; review evidence, semantic quality and human approval separately; do not treat structural validation as proof of execution.

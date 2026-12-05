@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "artifact": "supporting-document",
+  "sections": [
+    "Metadata",
+    "Test Objectives",
+    "Scope",
+    "Test Levels & Types",
+    "Test Environment & Data",
+    "Test Case Strategy",
+    "Requirement Coverage",
+    "Entry & Exit Criteria",
+    "Defect Management",
+    "Risks & Approval"
+  ],
+  "metadata_section": "Metadata",
+  "metadata": [
+    "Title",
+    "Version",
+    "Status",
+    "Owner",
+    "Date"
+  ],
+  "document_status": [
+    "draft",
+    "in-review",
+    "approved",
+    "deprecated",
+    "TBD"
+  ],
+  "tables": {
+    "Requirement Coverage": [
+      "Requirement / source",
+      "Test / existing ID",
+      "Method",
+      "Expected evidence"
+    ],
+    "Entry & Exit Criteria": [
+      "Criterion",
+      "Source",
+      "Verification method",
+      "Decision owner"
+    ]
+  }
+}

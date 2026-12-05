@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "artifact": "supporting-document",
+  "sections": [
+    "Metadata",
+    "Objective & Scope",
+    "Implementation Strategy",
+    "Work Breakdown",
+    "Dependencies",
+    "Milestones & Sequencing",
+    "Risks & Mitigations",
+    "Testing Strategy",
+    "Definition of Done",
+    "Delivery & Handover"
+  ],
+  "metadata_section": "Metadata",
+  "metadata": [
+    "Title",
+    "Version",
+    "Status",
+    "Owner",
+    "Date"
+  ],
+  "document_status": [
+    "draft",
+    "in-review",
+    "approved",
+    "deprecated",
+    "TBD"
+  ],
+  "tables": {
+    "Work Breakdown": [
+      "Work / existing ID",
+      "Description",
+      "Requirement / source",
+      "Owner",
+      "Status"
+    ],
+    "Milestones & Sequencing": [
+      "Milestone",
+      "Dependencies",
+      "Target / condition",
+      "Status"
+    ],
+    "Risks & Mitigations": [
+      "Risk / source",
+      "Impact",
+      "Mitigation",
+      "Owner / status"
+    ]
+  }
+}

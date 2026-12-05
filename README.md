@@ -192,3 +192,5 @@ Policy and manifest files use JSON-formatted YAML, so the scaffolder can validat
 An optional [API Specification standard](skills/software-engineering-playbook/references/api-standard.md) provides a template and validator while preserving existing authoritative API contracts. Local file checks only establish existence; API behavior, security and approval require separate evidence.
 
 For projects with a UI, the [UI/UX standard](skills/software-engineering-playbook/references/ui-ux-standard.md) and template are used by both `init --ui` and `set-ui --ui yes`. Existing documents are preserved. Validation checks structure and selected local source existence; usability, accessibility and approval require separate evidence.
+
+The registry also provides approved structures and templates for implementation plans, test plans and reports, code reviews, security reviews, release plans, and operations runbooks. Their approved detailed table rules do not add required files to project profiles. Code reviews can use PR/MR fields. See the [validation guide](skills/software-engineering-playbook/references/documentation-validation.md).

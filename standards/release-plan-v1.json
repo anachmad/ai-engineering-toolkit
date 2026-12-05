@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "artifact": "supporting-document",
+  "sections": [
+    "Metadata",
+    "Release Scope",
+    "Build & Artifact Versions",
+    "Readiness Checklist",
+    "Deployment Procedure",
+    "Database Migration",
+    "Backup & Rollback",
+    "Smoke Tests",
+    "Monitoring & Communication",
+    "Go/No-Go & Sign-off"
+  ],
+  "metadata_section": "Metadata",
+  "metadata": [
+    "Title",
+    "Version",
+    "Status",
+    "Owner",
+    "Date"
+  ],
+  "document_status": [
+    "draft",
+    "in-review",
+    "approved",
+    "deprecated",
+    "TBD"
+  ],
+  "tables": {
+    "Readiness Checklist": [
+      "Check",
+      "Required for release?",
+      "Evidence / status",
+      "Owner"
+    ],
+    "Build & Artifact Versions": [
+      "Artifact",
+      "Version / digest",
+      "Source",
+      "Evidence / status"
+    ]
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "artifact": "supporting-document",
+  "sections": [
+    "Metadata",
+    "Execution Summary",
+    "Environment & Build",
+    "Results & Evidence",
+    "Coverage",
+    "Defects & Residual Risks",
+    "Exit Criteria Assessment",
+    "Sign-off Recommendation"
+  ],
+  "metadata_section": "Metadata",
+  "metadata": [
+    "Title",
+    "Version",
+    "Status",
+    "Owner",
+    "Date"
+  ],
+  "document_status": [
+    "draft",
+    "in-review",
+    "approved",
+    "deprecated",
+    "TBD"
+  ],
+  "tables": {
+    "Results & Evidence": [
+      "Test / existing ID",
+      "Result",
+      "Evidence / location",
+      "Execution date"
+    ],
+    "Defects & Residual Risks": [
+      "Finding / existing ID",
+      "Severity / priority",
+      "Status",
+      "Evidence / owner"
+    ]
+  },
+  "field_rules": {
+    "Results & Evidence": [
+      {
+        "column": "Result",
+        "allowed": [
+          "PASS",
+          "FAIL",
+          "BLOCKED",
+          "NOT_RUN",
+          "TBD"
+        ]
+      },
+      {
+        "column": "Execution date",
+        "format": "date"
+      }
+    ]
+  }
+}

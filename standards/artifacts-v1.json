@@ -141,25 +141,95 @@
       }
     },
     "implementation-plan": {
-      "status": "proposed"
+      "status": "approved",
+      "approval_scope": "Section structure, common metadata and approved detailed field rules",
+      "versions": {
+        "1": {
+          "contract": "standards/implementation-plan-v1.json",
+          "standard": "skills/software-engineering-playbook/references/implementation-plan-standard.md",
+          "template": "skills/software-engineering-playbook/templates/implementation-plan-template.md",
+          "example": "examples/implementation-plan-example.md",
+          "validator": "supporting-fields"
+        }
+      }
     },
     "test-plan": {
-      "status": "proposed"
+      "status": "approved",
+      "approval_scope": "Section structure, common metadata and approved detailed field rules",
+      "versions": {
+        "1": {
+          "contract": "standards/test-plan-v1.json",
+          "standard": "skills/software-engineering-playbook/references/test-plan-standard.md",
+          "template": "skills/software-engineering-playbook/templates/test-plan-template.md",
+          "example": "examples/test-plan-example.md",
+          "validator": "supporting-fields"
+        }
+      }
     },
     "test-report": {
-      "status": "proposed"
+      "status": "approved",
+      "approval_scope": "Section structure, common metadata and approved detailed field rules",
+      "versions": {
+        "1": {
+          "contract": "standards/test-report-v1.json",
+          "standard": "skills/software-engineering-playbook/references/test-report-standard.md",
+          "template": "skills/software-engineering-playbook/templates/test-report-template.md",
+          "example": "examples/test-report-example.md",
+          "validator": "supporting-fields"
+        }
+      }
     },
     "code-review": {
-      "status": "proposed"
+      "status": "approved",
+      "approval_scope": "Review coverage structure and recommended finding fields; PR/MR format supported",
+      "versions": {
+        "1": {
+          "contract": "standards/code-review-v1.json",
+          "standard": "skills/software-engineering-playbook/references/code-review-standard.md",
+          "template": "skills/software-engineering-playbook/templates/code-review-template.md",
+          "example": "examples/code-review-example.md",
+          "validator": "supporting-fields"
+        }
+      }
     },
     "security-review": {
-      "status": "proposed"
+      "status": "approved",
+      "approval_scope": "Section structure, common metadata and approved detailed field rules",
+      "versions": {
+        "1": {
+          "contract": "standards/security-review-v1.json",
+          "standard": "skills/software-engineering-playbook/references/security-review-standard.md",
+          "template": "skills/software-engineering-playbook/templates/security-review-template.md",
+          "example": "examples/security-review-example.md",
+          "validator": "supporting-fields"
+        }
+      }
     },
     "release-plan": {
-      "status": "proposed"
+      "status": "approved",
+      "approval_scope": "Section structure, common metadata and approved detailed field rules",
+      "versions": {
+        "1": {
+          "contract": "standards/release-plan-v1.json",
+          "standard": "skills/software-engineering-playbook/references/release-plan-standard.md",
+          "template": "skills/software-engineering-playbook/templates/release-plan-template.md",
+          "example": "examples/release-plan-example.md",
+          "validator": "supporting-fields"
+        }
+      }
     },
     "operations-runbook": {
-      "status": "proposed"
+      "status": "approved",
+      "approval_scope": "Section structure, common metadata and approved detailed field rules",
+      "versions": {
+        "1": {
+          "contract": "standards/operations-runbook-v1.json",
+          "standard": "skills/software-engineering-playbook/references/operations-runbook-standard.md",
+          "template": "skills/software-engineering-playbook/templates/operations-runbook-template.md",
+          "example": "examples/operations-runbook-example.md",
+          "validator": "supporting-fields"
+        }
+      }
     }
   }
 }
