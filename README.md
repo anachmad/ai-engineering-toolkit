@@ -209,3 +209,18 @@ The tests cover scaffolding, preservation of existing documents, profile and man
 | [`tests/`](tests/) | Automated validation tests. |
 
 Policy and manifest files use JSON-formatted YAML, so the scaffolder can validate them with Python's standard library. For design details and planned phases, see the [architecture notes](docs/architecture.md) and [architecture and integration specification](specifications/AI_Engineering_Toolkit_Architecture_Integration_Spec_v1.md).
+
+## Phase 3: read-only Manager preview
+
+The first Manager slice inspects project-local path metadata and the existing skill registry. It does not install or run third-party tools. For an existing project, run:
+
+```sh
+python3 -B -m manager doctor --path /path/to/project --agent codex,claude --profile standard
+python3 -B -m manager plan --path /path/to/project --agent codex,claude --profile standard
+```
+
+`doctor` reports host installation, invocation, hook trust, workflow testing, and compatibility as `NOT_VERIFIED` unless independently established; it does not actively probe hosts. `plan` exits 1 with `BLOCKED`: provider adapters, pinned versions, install effects, and approval have not yet been verified. Empty effect lists mean **unknown**, not that an installer has no effects. Both commands only inspect the selected project and the canonical registry; profile is a user-supplied choice, not read from the project manifest. The Manager currently runs from the toolkit checkout and is not included in `playbook share` snapshots. Install, lockfile creation, update, rollback, uninstall, and global scope are not implemented.
+
+To inspect an existing project-local lockfile offline, run `python3 -B -m manager check-lock --path /path/to/project`. Add `--check-lock` to `plan` or `doctor` to include coverage for the selected agents. A valid format does not verify the source or authorize installation, so these lockfile checks currently report `BLOCKED` and exit 1. Without that option, the existing `plan` and `doctor` behavior is unchanged. See the [initial lockfile contract](docs/proposals/phase-3-m2-lockfile-v1.md) for its format and limitations.
+
+For an explicit local-only content comparison, run `python3 -B -m manager check-content --path /path/to/project --content candidate --expected-sha256 DIGEST`. To compare with a specific project lockfile entry instead, run `python3 -B -m manager check-locked-content --path /path/to/project --content candidate --provider gstack --agent codex`. A match does not establish the publisher, approval, or installation readiness. Both commands remain `BLOCKED` and exit 1.
