@@ -24,7 +24,7 @@ Pilih profil bersama pemilik proyek:
 | `standard` | Sebagian besar proyek; pilih mode dokumen arsitektur (SAD) `concise` atau `full`. |
 | `business-critical` | Sistem dengan dampak bisnis, keamanan, operasional, atau hukum yang tinggi. |
 
-Pilihan profil bukan persetujuan release. Lihat [standar dokumentasi](../standards/documentation-standard.md) dan [quality gates](../standards/quality-gates.yaml) untuk penjelasan lengkap.
+Pilihan profil bukan persetujuan release. Lihat [standar dokumentasi](standards/documentation-standard.md) dan [quality gates](standards/quality-gates.yaml) untuk penjelasan lengkap.
 
 ## 1. Pasang toolkit bersama di proyek
 
@@ -72,7 +72,7 @@ Perintah menampilkan hash manifest dan perubahan yang diusulkan tanpa menerapkan
 
 ### Jika mode SAD Standard belum dipilih
 
-Gunakan `set-sad-mode` untuk preview, lalu `--apply --expected-sha256` dengan hash hasil preview setelah disetujui. Jalankan `init` lagi untuk membuat draft arsitektur yang belum ada, dengan profil dan pilihan UI yang sesuai dengan manifest saat ini. Pilihan ini tidak mengubah file arsitektur existing. Contoh lengkap tersedia di [README](../README.md#select-the-sad-mode-for-an-existing-standard-project).
+Gunakan `set-sad-mode` untuk preview, lalu `--apply --expected-sha256` dengan hash hasil preview setelah disetujui. Jalankan `init` lagi untuk membuat draft arsitektur yang belum ada, dengan profil dan pilihan UI yang sesuai dengan manifest saat ini. Pilihan ini tidak mengubah file arsitektur existing. Contoh lengkap tersedia di [README](README.md#select-the-sad-mode-for-an-existing-standard-project).
 
 ## 3. Simpan sumber dan isi dokumen
 
@@ -129,7 +129,7 @@ Field `semantic_review: NOT_RUN`, `human_approval: NOT_VERIFIED`, dan `release_a
 
 PRD v3 dapat memeriksa keberadaan ID pada tabel kebutuhan BRD kanonikal yang **dipilih secara eksplisit** dengan `--brd-source`. SRS v1 dapat memeriksa ID pada tabel Product Requirements PRD dengan `--prd-source`. Jika proyek punya format ID existing, pilih dan berikan konfigurasi `--id-formats` yang sesuai. Pemeriksaan ini tidak otomatis memetakan kebutuhan dan tidak membuktikan bahwa sumber berwenang, hubungan tepat, requirement lengkap, atau isi disetujui. Dokumen sumber lama yang strukturnya berbeda perlu diadaptasi melalui review; jangan menimpa sumbernya.
 
-Contoh parameter, format ID, dan batas pemeriksaan dijelaskan dalam [panduan validasi teknis](../skills/software-engineering-playbook/references/documentation-validation.md).
+Contoh parameter, format ID, dan batas pemeriksaan dijelaskan dalam [panduan validasi teknis](skills/software-engineering-playbook/references/documentation-validation.md).
 
 ## 6. Gunakan dari Codex atau Claude Code
 
@@ -149,4 +149,4 @@ Anda juga dapat meminta agent membuat draft yang hilang atau mengusulkan perubah
 
 Tinjau draft, hasil validator, hubungan requirement, hasil tes, risiko, dan approval yang diperlukan bersama pemilik yang berwenang. `TBD`, hasil yang direncanakan, keberadaan file, atau status teks `approved` tidak otomatis membuktikan persetujuan atau eksekusi.
 
-Untuk routing dan penilaian evidence keamanan, lihat [panduan Phase 2](phase-2-orchestration.md). Toolkit tidak memasang atau menjalankan toolkit eksternal secara otomatis dan tidak memasang enforcement CI atau mengotorisasi deployment produksi.
+Untuk routing dan penilaian evidence keamanan, lihat [panduan Phase 2](docs/phase-2-orchestration.md). Toolkit tidak memasang atau menjalankan toolkit eksternal secara otomatis dan tidak memasang enforcement CI atau mengotorisasi deployment produksi.
