@@ -26,7 +26,7 @@ Choose a profile with the project owner:
 | `standard` | Most projects; choose the `concise` or `full` architecture document (SAD) mode. |
 | `business-critical` | Systems with high business, security, operational, or legal impact. |
 
-Selecting a profile does not approve a release. See the [documentation standard](../standards/documentation-standard.md) and [quality gates](../standards/quality-gates.yaml) for the full expectations.
+Selecting a profile does not approve a release. See the [documentation standard](standards/documentation-standard.md) and [quality gates](standards/quality-gates.yaml) for the full expectations.
 
 ## 1. Set up a shared toolkit in the project
 
@@ -74,7 +74,7 @@ The command displays the manifest hash and proposed changes without applying the
 
 ### If the Standard SAD mode has not been selected
 
-Use `set-sad-mode` to preview the choice. After approval, apply it with `--apply --expected-sha256` and the hash from the preview. Run `init` again to create a missing architecture draft, using the profile and UI options that match the current manifest. This does not change an existing architecture document. Full examples are in the [README](../README.md#select-the-sad-mode-for-an-existing-standard-project).
+Use `set-sad-mode` to preview the choice. After approval, apply it with `--apply --expected-sha256` and the hash from the preview. Run `init` again to create a missing architecture draft, using the profile and UI options that match the current manifest. This does not change an existing architecture document. Full examples are in the [README](README.md#select-the-sad-mode-for-an-existing-standard-project).
 
 ## 3. Store sources and fill in the documents
 
@@ -131,7 +131,7 @@ The fields `semantic_review: NOT_RUN`, `human_approval: NOT_VERIFIED`, and `rele
 
 PRD v3 can check ID presence against the canonical requirements table in an **explicitly selected** BRD using `--brd-source`. SRS v1 can check IDs in a PRD Product Requirements table using `--prd-source`. If the project has an established ID format, select and provide the appropriate `--id-formats` configuration. These checks do not automatically map requirements or establish source authority, correct relationships, completeness, or approval. An existing source with different structure needs a reviewed adaptation; do not overwrite it.
 
-Parameter examples, ID formats, and checking limits are described in the [technical validation guide](../skills/software-engineering-playbook/references/documentation-validation.md).
+Parameter examples, ID formats, and checking limits are described in the [technical validation guide](skills/software-engineering-playbook/references/documentation-validation.md).
 
 ## 6. Use it from Codex or Claude Code
 
@@ -151,4 +151,4 @@ You can also ask an agent to initialize missing drafts or propose documentation 
 
 Review drafts, validator results, requirement relationships, test results, risks, and required approvals with the authorized owner. `TBD`, planned results, file presence, or an `approved` status written in a document do not by themselves prove approval or execution.
 
-For workflow routing and security evidence evaluation, see the [Phase 2 guide](phase-2-orchestration.md). The toolkit does not automatically install or run external toolkits, install CI enforcement, or authorize production deployment.
+For workflow routing and security evidence evaluation, see the [Phase 2 guide](docs/phase-2-orchestration.md). The toolkit does not automatically install or run external toolkits, install CI enforcement, or authorize production deployment.

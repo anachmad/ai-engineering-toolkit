@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "name": "AI Engineering Toolkit",
+  "profile": "standard",
+  "ui": "no",
+  "standards_path": "standards",
+  "status": "draft",
+  "sad_mode": "full"
+}
