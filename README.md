@@ -170,6 +170,8 @@ python3 -m playbook share --path /path/to/existing-project
 
 The target directory must exist. This creates `.engineering/toolkit/` and relative links in `.agents/skills/` and `.claude/skills/`. Review and commit the toolkit copy and both links with the project. The command stops if any of those destinations already exists; it does not merge or overwrite existing content. If a copy fails partway through, inspect the reported paths before retrying.
 
+The preflight also rejects existing project-level `aet-work`, `aet-docs`, `aet-route`, or `aet-sec` paths for either host. These names are reserved for planned aliases; this version does not create the aliases. If setup fails after writing starts, inspect the reported directories and links; cleanup is not automatic. Concurrent filesystem changes may still occur between checks.
+
 For a new project, initialize it using the project-owned copy:
 
 ```sh

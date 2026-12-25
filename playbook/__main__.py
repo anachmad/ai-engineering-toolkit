@@ -380,8 +380,17 @@ def share(args):
     links = {f'{directory}/skills/{skill}': (host, skill)
              for directory, host in (('.agents', 'codex'), ('.claude', 'claude'))
              for skill in ('software-engineering-playbook', 'secure-engineering', 'engineering-workflow-router')}
-    for name in ('.engineering/toolkit', *links):
+    # Reserve planned short names without creating aliases or changing registry IDs.
+    short_names = tuple(f'{directory}/skills/{skill}'
+                        for directory in ('.agents', '.claude')
+                        for skill in ('aet-work', 'aet-docs', 'aet-route', 'aet-sec'))
+    for name in ('.engineering/toolkit', *links, *short_names):
         target = destination(base, name)
+        for parent in target.parents:
+            if parent == base:
+                break
+            if parent.exists() and not parent.is_dir():
+                raise ValueError(f'Expected directory but found another object: {parent}')
         if target.exists() or target.is_symlink():
             raise ValueError(f'Path already exists; no files changed: {target}')
     # Check source symlinks before copying; never follow unexpected links.
@@ -390,22 +399,83 @@ def share(args):
         source = ROOT / name
         if not source.is_dir() or source.is_symlink() or any(p.is_symlink() for p in source.rglob('*')):
             raise ValueError(f'Invalid toolkit source: {source}')
-    toolkit.parent.mkdir(parents=True, exist_ok=True)
-    toolkit.mkdir()  # Exclusive creation; never replace an existing toolkit.
+    for host, skill in links.values():
+        adapter = ROOT / 'adapters' / host / skill
+        if not adapter.is_dir() or not (adapter / 'SKILL.md').is_file():
+            raise ValueError(f'Missing toolkit skill adapter: {adapter}')
+    created_links = {}
+    created_dirs = {}
+    step = 'creating snapshot directory'
+    def make_parent(relative):
+        current = base
+        for part in Path(relative).parts:
+            current = current / part
+            if current.is_symlink():
+                raise ValueError(f'Symlink in destination: {current}')
+            if not current.exists():
+                current.mkdir()  # Exclusive: never claim a directory created by another process.
+                created_dirs[str(current.relative_to(base))] = None
+                info = current.stat()
+                created_dirs[str(current.relative_to(base))] = (info.st_dev, info.st_ino)
+            elif not current.is_dir():
+                raise ValueError(f'Expected directory but found another object: {current}')
+    def check_targets():
+        snapshot = destination(base, '.engineering/toolkit')
+        info = snapshot.stat()
+        if not snapshot.is_dir() or (info.st_dev, info.st_ino) != snapshot_identity:
+            raise ValueError(f'Snapshot directory changed: {snapshot}')
+        for name, identity in created_dirs.items():
+            parent = destination(base, name)
+            info = parent.stat()
+            if not parent.is_dir() or (info.st_dev, info.st_ino) != identity:
+                raise ValueError(f'Created directory changed: {parent}')
+        for name in (*links, *short_names):
+            path = Path(name)
+            parent = destination(base, str(path.parent))
+            if parent.exists() and not parent.is_dir():
+                raise ValueError(f'Expected directory but found another object: {parent}')
+            target = parent / path.name
+            if name in created_links:
+                if not target.is_symlink() or os.readlink(target) != created_links[name]:
+                    raise ValueError(f'Created link changed: {target}')
+                host, skill = links[name]
+                adapter = destination(base, f'.engineering/toolkit/adapters/{host}/{skill}')
+                if not adapter.is_dir() or not (adapter / 'SKILL.md').is_file():
+                    raise ValueError(f'Skill adapter missing: {adapter}')
+            elif target.exists() or target.is_symlink():
+                raise ValueError(f'Skill target changed after preflight: {target}')
     try:
+        make_parent('.engineering')
+        toolkit.mkdir()  # Exclusive creation; never replace an existing toolkit.
+        info = toolkit.stat()
+        snapshot_identity = (info.st_dev, info.st_ino)
+        step = 'copying toolkit files'
         for name in sources:
             shutil.copytree(ROOT / name, toolkit / name, ignore=shutil.ignore_patterns('__pycache__', '*.pyc', '*.pyo'))
+            check_targets()
         hashes = {p.relative_to(toolkit).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(toolkit.rglob('*')) if p.is_file()}
         provenance = {'schema_version': 1, 'description': 'SHA-256 of copied files, including any uncommitted source changes; not a release or approval record.', 'files': hashes}
-        (toolkit / 'provenance.json').write_text(json.dumps(provenance, indent=2) + '\n', encoding='utf-8')
+        step = 'writing provenance'
+        with (toolkit / 'provenance.json').open('x', encoding='utf-8') as output:
+            output.write(json.dumps(provenance, indent=2) + '\n')
+        provenance_bytes = (json.dumps(provenance, indent=2) + '\n').encode('utf-8')
         for name, (host, skill) in links.items():
+            check_targets()
+            step = f'creating {name}'
             target = destination(base, name)
-            target.parent.mkdir(parents=True, exist_ok=True)
+            make_parent(str(Path(name).parent))
             relative = os.path.relpath(toolkit / 'adapters' / host / skill, target.parent)
             target.symlink_to(relative, target_is_directory=True)
+            created_links[name] = relative
             print(f'created: {name} -> {relative}')
-    except OSError as exc:
-        raise OSError(f'Shared setup incomplete; inspect {toolkit} and any created links before retrying: {exc}') from exc
+        check_targets()
+        provenance_path = destination(base, '.engineering/toolkit/provenance.json')
+        if provenance_path.read_bytes() != provenance_bytes:
+            raise ValueError(f'Provenance changed: {provenance_path}')
+    except (OSError, ValueError) as exc:
+        recorded = ', '.join(created_links) if created_links else 'none recorded'
+        directories = ', '.join(created_dirs) if created_dirs else 'none recorded'
+        raise OSError(f'Shared setup incomplete during {step}; snapshot {toolkit} may be partial; created directories: {directories}; created links: {recorded}. Inspect before retrying; no automatic cleanup: {exc}') from exc
     print(f'created: {toolkit}')
     print('Review and commit the project-owned toolkit and links together; update them through project review.')
 
