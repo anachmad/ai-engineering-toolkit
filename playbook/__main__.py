@@ -186,7 +186,7 @@ def init(args, policy, prompts):
         old = json.loads(manifest_path.read_text())
         validate_manifest(old)
         validate_standards_location(base, old)
-        if old.get('profile') != args.profile or old.get('ui') != ('yes' if args.ui else 'unknown'):
+        if old.get('profile') != args.profile or (args.ui and old.get('ui') != 'yes'):
             raise ValueError('Existing project manifest conflicts with requested profile or UI selection; audit and review it first')
     requested_mode = args.sad_mode
     if args.profile == 'lean' and requested_mode not in (None, 'concise'):
@@ -197,9 +197,10 @@ def init(args, policy, prompts):
         raise ValueError('Existing manifest SAD mode differs or is absent; update the manifest through reviewed project configuration first')
     selected_mode = ('concise' if args.profile == 'lean' else 'full' if args.profile == 'business-critical' else (old.get('sad_mode') if old else requested_mode))
     profile = policy['profiles'][args.profile]
-    paths = profile['artifacts'] + (profile['conditional_artifacts'] if args.ui else [])
+    selected_ui = old['ui'] if old else ('yes' if args.ui else 'unknown')
+    paths = profile['artifacts'] + (profile['conditional_artifacts'] if selected_ui == 'yes' else [])
     standards_path = '.engineering/toolkit/standards' if ROOT == base / '.engineering/toolkit' else str(ROOT / 'standards')
-    manifest = {'schema_version': 1, 'name': args.name, 'profile': args.profile, 'ui': 'yes' if args.ui else 'unknown', 'standards_path': standards_path, 'status': 'draft'}
+    manifest = {'schema_version': 1, 'name': args.name, 'profile': args.profile, 'ui': selected_ui, 'standards_path': standards_path, 'status': 'draft'}
     if args.profile == 'standard' and selected_mode:
         manifest['sad_mode'] = selected_mode
     planned = {'.engineering/project.yaml': json.dumps(manifest, indent=2) + '\n'}
