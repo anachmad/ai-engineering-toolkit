@@ -55,7 +55,7 @@ python3 /tmp/playbook-example/.engineering/toolkit/playbook init \
   --name "Example Project"
 ```
 
-Replace `concise` with `full` if the project owner chooses it. Lean uses the concise SAD and Business Critical uses the full SAD. Add `--ui` when initializing a project with a user interface. Without that option, UI applicability is recorded as `unknown`; do not interpret it as `no`.
+Replace `concise` with `full` if the project owner chooses it. Lean uses the concise SAD and Business Critical uses the full SAD. Add `--ui` when initializing a project with a user interface. For a new project, omitting it records UI applicability as `unknown`; do not interpret it as `no`. For an existing project, omission preserves the manifest setting; use `set-ui` to review and apply changes.
 
 Drafts are created under `docs/`; the project manifest is `.engineering/project.yaml`. The manifest records project choices such as the profile and standards location. For example, Standard generates a BRD (business requirements), PRD (product requirements), SRS (system requirements), Implementation Plan, Security Review, and Operations Runbook. Other documents apply only to particular profiles or project needs. `TBD` means information is **to be determined**; that initial content is a draft, not an established business requirement, test result, or approval.
 
@@ -74,7 +74,7 @@ The command displays the manifest hash and proposed changes without applying the
 
 ### If the Standard SAD mode has not been selected
 
-Use `set-sad-mode` to preview the choice. After approval, apply it with `--apply --expected-sha256` and the hash from the preview. Run `init` again to create a missing architecture draft, using the profile and UI options that match the current manifest. This does not change an existing architecture document. Full examples are in the [README](README.md#select-the-sad-mode-for-an-existing-standard-project).
+Use `set-sad-mode` to preview the choice. After approval, apply it with `--apply --expected-sha256` and the hash from the preview. Run `init` again to create a missing architecture draft, using the profile that matches the current manifest. This does not change an existing architecture document. Full examples are in the [README](README.md#select-the-sad-mode-for-an-existing-standard-project).
 
 ## 3. Store sources and fill in the documents
 
