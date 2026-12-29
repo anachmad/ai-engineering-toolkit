@@ -88,7 +88,7 @@ python3 -m playbook init \
 
 For Standard, choose `--sad-mode concise` or `--sad-mode full` with the project owner. If omitted, initialization preserves existing architecture files and defers a missing architecture draft until a mode is selected. Lean uses the concise SAD template and Business Critical uses the full template.
 
-Add `--ui` if the project has a user interface; this includes a UI/UX document. Without it, the manifest records UI applicability as unknown and the audit asks for review. Use `--profile business-critical` when that profile is appropriate.
+Add `--ui` if the project has a user interface; this includes a UI/UX document. For a new project, omitting it records UI applicability as unknown and the audit asks for review. For an existing project, omission preserves the manifest setting; use `set-ui` to review and apply changes. Use `--profile business-critical` when that profile is appropriate.
 
 The generated project includes a `.engineering/project.yaml` manifest, `AGENTS.md`, `CLAUDE.md`, and documents under `docs/`. The `docs/08-reference/` directory provides a home for supporting source material; keep authoritative requirements and architecture documents linked and clearly identified. Open the drafts with your team and replace the `TBD` prompts with information you have actually agreed upon. A manifest records the standards location; a shared-project setup uses a project-relative path, while a standalone toolkit uses an absolute path. Review it if the toolkit moves or the project is used on another machine.
 
@@ -103,7 +103,7 @@ python3 -m playbook set-sad-mode --path /path/to/project --sad-mode concise
 python3 -m playbook set-sad-mode --path /path/to/project --sad-mode concise --apply --expected-sha256 <hash-from-preview>
 ```
 
-Choose `full` instead when appropriate. Run `init` again with the same profile and UI options to generate a missing architecture draft. The manifest update and initialization preserve existing architecture files; neither converts an existing document to another format.
+Choose `full` instead when appropriate. Run `init` again with the same profile to generate a missing architecture draft. The manifest update and initialization preserve existing architecture files; neither converts an existing document to another format.
 
 ### Update UI applicability
 

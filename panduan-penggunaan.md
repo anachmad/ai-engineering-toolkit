@@ -53,7 +53,7 @@ python3 /tmp/playbook-contoh/.engineering/toolkit/playbook init \
   --name "Proyek Contoh"
 ```
 
-Ganti `concise` dengan `full` jika itu pilihan pemilik proyek. Lean memakai SAD ringkas dan Business Critical memakai SAD lengkap. Untuk proyek yang memiliki antarmuka pengguna, tambahkan `--ui` saat inisialisasi. Tanpa pilihan tersebut, status UI dicatat sebagai `unknown`; jangan menganggapnya `no`.
+Ganti `concise` dengan `full` jika itu pilihan pemilik proyek. Lean memakai SAD ringkas dan Business Critical memakai SAD lengkap. Untuk proyek yang memiliki antarmuka pengguna, tambahkan `--ui` saat inisialisasi. Untuk proyek baru, tanpa pilihan tersebut status UI dicatat sebagai `unknown`; jangan menganggapnya `no`. Untuk proyek yang sudah ada, tanpa pilihan tersebut pengaturan pada manifest tetap dipertahankan; gunakan `set-ui` untuk meninjau dan menerapkan perubahan.
 
 Dokumen awal berada di `docs/`; manifest proyek berada di `.engineering/project.yaml`. Manifest adalah file yang mencatat pilihan proyek, seperti profil dan lokasi standar. Contohnya, Standard menghasilkan BRD (kebutuhan bisnis), PRD (kebutuhan produk), SRS (kebutuhan sistem), Implementation Plan, Security Review, dan Operations Runbook. Beberapa dokumen lain berlaku hanya untuk profil atau kebutuhan tertentu. `TBD` berarti informasi **belum ditentukan**; isi awal tersebut adalah draft, bukan kebutuhan bisnis, hasil tes, atau persetujuan yang sudah terjadi.
 
@@ -72,7 +72,7 @@ Perintah menampilkan hash manifest dan perubahan yang diusulkan tanpa menerapkan
 
 ### Jika mode SAD Standard belum dipilih
 
-Gunakan `set-sad-mode` untuk preview, lalu `--apply --expected-sha256` dengan hash hasil preview setelah disetujui. Jalankan `init` lagi untuk membuat draft arsitektur yang belum ada, dengan profil dan pilihan UI yang sesuai dengan manifest saat ini. Pilihan ini tidak mengubah file arsitektur existing. Contoh lengkap tersedia di [README](README.md#select-the-sad-mode-for-an-existing-standard-project).
+Gunakan `set-sad-mode` untuk preview, lalu `--apply --expected-sha256` dengan hash hasil preview setelah disetujui. Jalankan `init` lagi untuk membuat draft arsitektur yang belum ada, dengan profil yang sesuai dengan manifest saat ini. Pilihan ini tidak mengubah file arsitektur existing. Contoh lengkap tersedia di [README](README.md#select-the-sad-mode-for-an-existing-standard-project).
 
 ## 3. Simpan sumber dan isi dokumen
 
