@@ -6,7 +6,7 @@
 
 **Tech stack:** Python standard library, JSON, Markdown, unittest.
 
-**Scope:** `docs/proposals/remaining-documentation-standards-review.md`; user approved structures and shared rules, but per-artifact detailed fields remain pending.
+**Scope:** `toolkit-docs/proposals/remaining-documentation-standards-review.md`; user approved structures and shared rules, but per-artifact detailed fields remain pending.
 
 1. Add failing table-driven tests for registered structure, missing/out-of-order sections, required metadata, invalid date/status, unknowns, approval boundaries, and legacy workflows.
 2. Extend the existing registry and shared validator; add contracts, canonical references, templates and examples. Never assert semantic review, evidence or approval.

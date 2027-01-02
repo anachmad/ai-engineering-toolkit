@@ -3,7 +3,7 @@
 Status: draft
 Decision: proposed; belum disetujui untuk implementasi
 Tanggal: 2026-11-03
-Dasar: change request pengguna, [spesifikasi arsitektur](../../specifications/AI_Engineering_Toolkit_Architecture_Integration_Spec_v1.md), [Phase 1 sign-off](../reviews/phase-1-acceptance-recheck.md), [Phase 2 sign-off](../reviews/phase-2-signoff.md), dan working tree saat assessment.
+Dasar: change request pengguna, [spesifikasi arsitektur](../specifications/AI_Engineering_Toolkit_Architecture_Integration_Spec_v1.md), [Phase 1 sign-off](../reviews/phase-1-acceptance-recheck.md), [Phase 2 sign-off](../reviews/phase-2-signoff.md), dan working tree saat assessment.
 
 ## Ringkasan
 

@@ -29,7 +29,7 @@ Usulan format: gunakan delapan heading tingkat dua (`##`) dengan nama dan urutan
 - **Status keputusan:** SAD saat ini menggunakan `Proposed`, `Accepted`, `Superseded`, dan `TBD`. Status ADR perlu disepakati dengan mempertimbangkan kemungkinan keputusan ditolak atau digantikan. Status keputusan tidak sama dengan status dokumen; label `Accepted` sendiri bukan bukti approval manusia.
 - **Hubungan antarversi:** bila keputusan digantikan, tautkan ADR lama dan baru tanpa menghapus riwayat. Siapa yang berwenang menerima keputusan dan bagaimana bukti approval disimpan perlu ditentukan oleh proyek.
 - **Validasi:** pemeriksaan deterministik dapat memeriksa heading, metadata, format ID, nilai status dan referensi yang didukung. Kecukupan alternatif, trade-off, keamanan, otoritas sumber dan approval tetap memerlukan review manusia.
-- **Kompatibilitas:** contoh `docs/adr/ADR-001-route-capability-binding.md` memiliki format lebih ringkas. Tidak boleh dinyatakan salah atau ditulis ulang secara otomatis hanya karena standar baru diusulkan; proses adopsi existing perlu diputuskan sebelum enforcement.
+- **Kompatibilitas:** contoh `toolkit-docs/adr/ADR-001-route-capability-binding.md` memiliki format lebih ringkas. Tidak boleh dinyatakan salah atau ditulis ulang secara otomatis hanya karena standar baru diusulkan; proses adopsi existing perlu diputuskan sebelum enforcement.
 
 ## Keputusan untuk owner
 

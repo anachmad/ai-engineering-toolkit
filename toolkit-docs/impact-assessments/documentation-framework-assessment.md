@@ -4,7 +4,7 @@ Date: 2026-11-03. Status: implementation boundary for this change; proposed stan
 
 ## Baseline and overlap
 
-Phase 1 has an acceptance recheck and signed-off baseline. Phase 2 has a user sign-off record with accepted limitations in `docs/reviews/phase-2-signoff.md`; the code and report remain uncommitted. Phase 2's registry/router and S1–S5 evaluator remain authoritative for their existing roles. Its external-tool claims and evidence are self-attested, its canonical profile gates are not enforced by that evaluator, and release is not automatically authorized. Preserve the working tree.
+Phase 1 has an acceptance recheck and signed-off baseline. Phase 2 has a user sign-off record with accepted limitations in `docs/reviews/phase-2-signoff.md` ([current location](../reviews/phase-2-signoff.md)); the code and report remain uncommitted. Phase 2's registry/router and S1–S5 evaluator remain authoritative for their existing roles. Its external-tool claims and evidence are self-attested, its canonical profile gates are not enforced by that evaluator, and release is not automatically authorized. Preserve the working tree.
 
 The shared Playbook skill and thin host adapters reference the same policies; `profiles.yaml` defines `lean`, `standard`, `business-critical`, and artifacts; `quality-gates.yaml` describes existing governance gates. The BRD contract, template, and `playbook/brd.py` provide an approved structure and deterministic BRD checks. `init` preserves existing files. The general audit checks artifact presence rather than conformance. The BRD implementation and broader Phase 2 changes are uncommitted and must not be replaced.
 

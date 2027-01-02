@@ -149,4 +149,4 @@ Anda juga dapat meminta agent membuat draft yang hilang atau mengusulkan perubah
 
 Tinjau draft, hasil validator, hubungan requirement, hasil tes, risiko, dan approval yang diperlukan bersama pemilik yang berwenang. `TBD`, hasil yang direncanakan, keberadaan file, atau status teks `approved` tidak otomatis membuktikan persetujuan atau eksekusi.
 
-Untuk routing dan penilaian evidence keamanan, lihat [panduan Phase 2](docs/phase-2-orchestration.md). Toolkit tidak memasang atau menjalankan toolkit eksternal secara otomatis dan tidak memasang enforcement CI atau mengotorisasi deployment produksi.
+Untuk routing dan penilaian evidence keamanan, lihat [panduan Phase 2](toolkit-docs/phase-2-orchestration.md). Toolkit tidak memasang atau menjalankan toolkit eksternal secara otomatis dan tidak memasang enforcement CI atau mengotorisasi deployment produksi.
