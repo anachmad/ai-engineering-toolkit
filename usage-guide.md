@@ -151,4 +151,4 @@ You can also ask an agent to initialize missing drafts or propose documentation 
 
 Review drafts, validator results, requirement relationships, test results, risks, and required approvals with the authorized owner. `TBD`, planned results, file presence, or an `approved` status written in a document do not by themselves prove approval or execution.
 
-For workflow routing and security evidence evaluation, see the [Phase 2 guide](docs/phase-2-orchestration.md). The toolkit does not automatically install or run external toolkits, install CI enforcement, or authorize production deployment.
+For workflow routing and security evidence evaluation, see the [Phase 2 guide](toolkit-docs/phase-2-orchestration.md). The toolkit does not automatically install or run external toolkits, install CI enforcement, or authorize production deployment.

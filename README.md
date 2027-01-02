@@ -25,7 +25,7 @@ The scaffolder creates missing files and preserves existing files. Generated doc
 
 The BRD and PRD have shared standards, templates, and validators. A PRD can also be checked against the IDs in an explicitly selected BRD. Existing project ID formats can be configured; a matching ID does not verify that the relationship is correct or approved. See the [validation guide](skills/software-engineering-playbook/references/documentation-validation.md).
 
-The SRS has an approved 16-section structure, [template](skills/software-engineering-playbook/templates/srs-template.md), and validator for local requirement fields. The [approved field rules](docs/proposals/srs-requirement-fields.md) preserve existing project ID and priority conventions when configured. SRS validation can check referenced IDs in one selected PRD; human review remains necessary.
+The SRS has an approved 16-section structure, [template](skills/software-engineering-playbook/templates/srs-template.md), and validator for local requirement fields. The [approved field rules](toolkit-docs/proposals/srs-requirement-fields.md) preserve existing project ID and priority conventions when configured. SRS validation can check referenced IDs in one selected PRD; human review remains necessary.
 
 SAD v2 supports a concise eight-section document for Lean, a full 18-section document for Business Critical, and an owner-selected option for Standard. For Standard, record `"sad_mode": "concise"` or `"sad_mode": "full"` in `.engineering/project.yaml`. When validating, provide `--project-root` so the tool can read that choice and check supported local references. An unselected Standard mode requires review. A matching file or ID does not prove that its meaning, evidence, or approval is valid. See the [validation guide](skills/software-engineering-playbook/references/documentation-validation.md) for commands and limitations. The approved [ADR standard](skills/software-engineering-playbook/references/adr-standard.md) and [template](skills/software-engineering-playbook/templates/adr-template.md) support individual architecture decisions; its validator checks structure and local metadata. An optional [Data Model Specification](skills/software-engineering-playbook/references/data-model-standard.md) has a template and local structure/reference validator; it does not inspect a database. Existing documents are not automatically migrated.
 
@@ -186,7 +186,7 @@ If both user-level and project-level skills have the same name, choose the proje
 
 ## Security and workflow routing
 
-Use the [Phase 2 guide](docs/phase-2-orchestration.md) to classify risk, inspect configured skills, route a task, and evaluate recorded security evidence. The router does not run external skills; an enabled integration is not necessarily installed, compatible, or approved. Missing required evidence blocks the relevant evaluation.
+Use the [Phase 2 guide](toolkit-docs/phase-2-orchestration.md) to classify risk, inspect configured skills, route a task, and evaluate recorded security evidence. The router does not run external skills; an enabled integration is not necessarily installed, compatible, or approved. Missing required evidence blocks the relevant evaluation.
 
 ## Verify the toolkit
 
@@ -202,6 +202,7 @@ The tests cover scaffolding, preservation of existing documents, profile and man
 
 | Location | Purpose |
 | --- | --- |
+| [`toolkit-docs/`](toolkit-docs/) | Toolkit architecture, governance, roadmap, proposals, and reviews. |
 | [`standards/`](standards/) | Canonical profiles, documentation rules, quality gates, and document prompts. |
 | [`skills/software-engineering-playbook/`](skills/software-engineering-playbook/) | Shared agent workflow for initialization, audit, and refresh. |
 | [`adapters/`](adapters/) | Lightweight Claude Code and Codex entry points. |
@@ -210,7 +211,7 @@ The tests cover scaffolding, preservation of existing documents, profile and man
 | [`playbook/`](playbook/) | Python scaffolder and audit command. |
 | [`tests/`](tests/) | Automated validation tests. |
 
-Policy and manifest files use JSON-formatted YAML, so the scaffolder can validate them with Python's standard library. For design details and planned phases, see the [architecture notes](docs/architecture.md) and [architecture and integration specification](specifications/AI_Engineering_Toolkit_Architecture_Integration_Spec_v1.md).
+Policy and manifest files use JSON-formatted YAML, so the scaffolder can validate them with Python's standard library. For design details and planned phases, see the [architecture notes](toolkit-docs/architecture.md) and [architecture and integration specification](toolkit-docs/specifications/AI_Engineering_Toolkit_Architecture_Integration_Spec_v1.md).
 
 ## Phase 3: read-only Manager preview
 
@@ -223,6 +224,6 @@ python3 -B -m manager plan --path /path/to/project --agent codex,claude --profil
 
 `doctor` reports host installation, invocation, hook trust, workflow testing, and compatibility as `NOT_VERIFIED` unless independently established; it does not actively probe hosts. `plan` exits 1 with `BLOCKED`: provider adapters, pinned versions, install effects, and approval have not yet been verified. Empty effect lists mean **unknown**, not that an installer has no effects. Both commands only inspect the selected project and the canonical registry; profile is a user-supplied choice, not read from the project manifest. The Manager currently runs from the toolkit checkout and is not included in `playbook share` snapshots. Install, lockfile creation, update, rollback, uninstall, and global scope are not implemented.
 
-To inspect an existing project-local lockfile offline, run `python3 -B -m manager check-lock --path /path/to/project`. Add `--check-lock` to `plan` or `doctor` to include coverage for the selected agents. A valid format does not verify the source or authorize installation, so these lockfile checks currently report `BLOCKED` and exit 1. Without that option, the existing `plan` and `doctor` behavior is unchanged. See the [initial lockfile contract](docs/proposals/phase-3-m2-lockfile-v1.md) for its format and limitations.
+To inspect an existing project-local lockfile offline, run `python3 -B -m manager check-lock --path /path/to/project`. Add `--check-lock` to `plan` or `doctor` to include coverage for the selected agents. A valid format does not verify the source or authorize installation, so these lockfile checks currently report `BLOCKED` and exit 1. Without that option, the existing `plan` and `doctor` behavior is unchanged. See the [initial lockfile contract](toolkit-docs/proposals/phase-3-m2-lockfile-v1.md) for its format and limitations.
 
 For an explicit local-only content comparison, run `python3 -B -m manager check-content --path /path/to/project --content candidate --expected-sha256 DIGEST`. To compare with a specific project lockfile entry instead, run `python3 -B -m manager check-locked-content --path /path/to/project --content candidate --provider gstack --agent codex`. A match does not establish the publisher, approval, or installation readiness. Both commands remain `BLOCKED` and exit 1.

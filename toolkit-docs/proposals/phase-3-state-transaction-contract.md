@@ -2,7 +2,7 @@
 
 Status: **sebagian prinsip disetujui pemilik**: lokasi project-local, fail-closed, file buatan Manager dan pemilik sebagai pihak yang berwenang menyetujui instalasi. Rincian mekanisme approval dan transaksi belum disetujui atau diimplementasikan. Pemeriksaan lockfile baca-saja awal dijelaskan di [kontrak M2](phase-3-m2-lockfile-v1.md). Dokumen ini tidak menyetujui instalasi, kode vendor, hooks, akses global, atau perubahan pada proyek.
 
-Rujukan: [rencana Phase 3](phase-3-manager-v1-plan.md), [kontrak M1](phase-3-m1-read-only-contract.md), [assessment](../impact-assessments/phase-3-manager-assessment.md), dan [spesifikasi arsitektur](../../specifications/AI_Engineering_Toolkit_Architecture_Integration_Spec_v1.md).
+Rujukan: [rencana Phase 3](phase-3-manager-v1-plan.md), [kontrak M1](phase-3-m1-read-only-contract.md), [assessment](../impact-assessments/phase-3-manager-assessment.md), dan [spesifikasi arsitektur](../specifications/AI_Engineering_Toolkit_Architecture_Integration_Spec_v1.md).
 
 ## 1. Tujuan dan prinsip
 

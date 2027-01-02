@@ -6,4 +6,4 @@ Cover the topics listed in `standards/code-review-v1.json` in the project's exis
 
 Run `python3 -m playbook validate-artifact --artifact code-review --standard-version 1 --profile <profile> --path <document>`. For optional Markdown use, this checks section structure only. It does not verify linked evidence, semantic quality, identity, approval, or release readiness. Validation is not approval.
 
-Approved detail rules are recorded in `docs/proposals/supporting-document-detail-rules.md`. Finding ID, severity, location and resolution/evidence are recommended PR/MR fields; no standalone file or finding table is required.
+Approved detail rules are recorded in `toolkit-docs/proposals/supporting-document-detail-rules.md` in the source repository. Finding ID, severity, location and resolution/evidence are recommended PR/MR fields; no standalone file or finding table is required.

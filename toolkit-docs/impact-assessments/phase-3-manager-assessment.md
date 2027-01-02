@@ -6,7 +6,7 @@ Baseline diperiksa: commit `19f3f711cfa43a3aaae07cdd54be3117d6eefc85`; Phase 1 d
 
 ## Tujuan dan ruang lingkup
 
-Sesuai [spesifikasi arsitektur](../../specifications/AI_Engineering_Toolkit_Architecture_Integration_Spec_v1.md), Manager v1 perlu merencanakan, memasang, memeriksa, mengunci dan menghapus integrasi dengan aman, termasuk penanganan kegagalan dan rollback. Phase 3 ditutup berdasarkan AC-08 sampai AC-11. Pengujian dua integrasi pertama adalah milestone; spesifikasi mengharapkan perluasan ke empat integrasi sebelum exit Phase 3.
+Sesuai [spesifikasi arsitektur](../specifications/AI_Engineering_Toolkit_Architecture_Integration_Spec_v1.md), Manager v1 perlu merencanakan, memasang, memeriksa, mengunci dan menghapus integrasi dengan aman, termasuk penanganan kegagalan dan rollback. Phase 3 ditutup berdasarkan AC-08 sampai AC-11. Pengujian dua integrasi pertama adalah milestone; spesifikasi mengharapkan perluasan ke empat integrasi sebelum exit Phase 3.
 
 Pemilik memilih **Superpowers dan GStack** untuk dua kandidat pertama. Pilihan ini menetapkan prioritas assessment, bukan menyetujui versi, instalasi, eksekusi installer, perubahan hooks, atau penggunaan akses global. Phase 4 CI/release dan Phase 5 update/support tetap terpisah.
 

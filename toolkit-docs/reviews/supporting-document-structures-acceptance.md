@@ -1,6 +1,6 @@
 # Supporting document structures: implementation evidence
 
-Status: draft. The owner approved the seven structures and common rules; detailed artifact-specific rules in `docs/proposals/supporting-document-detail-rules.md` were subsequently approved by the owner and implemented.
+Status: draft. The owner approved the seven structures and common rules; detailed artifact-specific rules in `toolkit-docs/proposals/supporting-document-detail-rules.md` were subsequently approved by the owner and implemented.
 
 The registry contains version 1 contracts, shared references, templates and placeholder examples for Implementation Plan, Test Plan, Test Report, Code Review, Security Review, Release Plan and Operations Runbook. Code Review can remain in PR/MR fields; validation of a Markdown review is optional and does not inspect the host PR/MR. Existing profile applicability and project scaffolding are unchanged.
 
